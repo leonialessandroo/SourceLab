@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "concept/brace/index.html"
+        ],
+        "createdAt": "2026-11-29T17:36:20.950Z",
+        "reason": "Claude: the eyebrow above the logotype is the Ostinati hero structure the user explicitly asked to keep in the Brace demo"
+      }
+    ]
+  }
+}

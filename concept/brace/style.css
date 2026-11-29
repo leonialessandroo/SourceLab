@@ -7,7 +7,7 @@
   --bg-2:#E7DFD1;
   --ink:#26231E;
   --ink-2:#4A443B;
-  --mu:#857B6D;
+  --mu:#6F665A;
   --line:#D8CEBE;
   --ac:#8F3F22;
   --ac-2:#6F2E17;
@@ -51,7 +51,7 @@ h2{font-family:var(--serif);font-weight:400;font-variation-settings:"opsz" 96;fo
 .lnk:hover{background-size:40% 1px}
 
 /* ---------- Etichetta del concept ---------- */
-.demo-tag{position:fixed;left:16px;bottom:16px;z-index:60;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--ink);background:rgba(241,236,226,.86);border:1px solid var(--line);border-radius:999px;padding:7px 12px;pointer-events:none;backdrop-filter:blur(6px)}
+.demo-tag{position:fixed;left:16px;bottom:16px;z-index:60;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--ink);background:rgba(241,236,226,.86);border:1px solid var(--line);border-radius:999px;padding:7px 12px;pointer-events:none;backdrop-filter:blur(6px)}
 
 /* ---------- Header ---------- */
 .hdr{position:sticky;top:0;z-index:40;background:var(--bg);transition:box-shadow .3s}
@@ -88,7 +88,7 @@ h2{font-family:var(--serif);font-weight:400;font-variation-settings:"opsz" 96;fo
 .status{position:absolute;bottom:34px;left:var(--gut);right:var(--gut);display:flex;align-items:center;justify-content:center;gap:12px;color:var(--mu)}
 .status::before,.status::after{content:"";flex:0 1 48px;height:1px;background:var(--line)}
 .status-arco{width:14px;height:14px;flex:none;color:var(--mu);transition:color .6s}
-.status-k{font-size:10.5px;letter-spacing:var(--track);text-transform:uppercase;font-weight:500;color:var(--ink);white-space:nowrap}
+.status-k{font-size:11px;letter-spacing:var(--track);text-transform:uppercase;font-weight:500;color:var(--ink);white-space:nowrap}
 .status-t{font-size:16px;color:var(--ink-2);white-space:nowrap}
 .status.is-open .status-arco{color:var(--ember);animation:glow 2.6s ease-in-out infinite}
 .status.is-open .status-t{color:var(--ac)}
@@ -140,7 +140,7 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;op
 .slot:nth-child(even){margin-top:46px}
 .slot:nth-child(even) img{border-radius:0}
 .day-line{position:absolute;left:var(--gut);right:var(--gut);bottom:42px;height:1px;background:var(--line)}
-.day-line i{position:absolute;top:50%;left:calc(var(--dp,0) * 100%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 4px var(--bg),0 0 18px 2px rgba(217,119,43,.55)}
+.day-line i{position:absolute;top:50%;left:calc(var(--dp,0) * 100%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 4px var(--bg)}
 .day-line::before{content:"";position:absolute;left:0;top:0;height:1px;width:calc(var(--dp,0) * 100%);background:var(--ac)}
 
 /* ---------- I quattro capitoli ---------- */
@@ -148,7 +148,7 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;op
 .filo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
 .filo path{fill:none;stroke:var(--ac);stroke-width:1.3;stroke-linecap:round;opacity:.8}
 /* la brace accesa sulla punta del filo */
-.filo-brace{fill:var(--ember);opacity:0;filter:drop-shadow(0 0 6px rgba(217,119,43,.9));transition:opacity .4s}
+.filo-brace{fill:var(--ember);stroke:var(--bg);stroke-width:2;opacity:0;transition:opacity .4s}
 .filo.is-drawing .filo-brace{opacity:1}
 .anima{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:90px var(--gut);align-items:center}
 .anima img{object-fit:cover;width:100%;background:var(--bg-2)}
@@ -217,7 +217,7 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;op
 .book{background:var(--bosco);color:var(--bg)}
 .book-in{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:110px var(--gut);max-width:1320px;margin:0 auto;align-items:center}
 .book h2{font-size:clamp(56px,6vw,96px);letter-spacing:-.04em}
-.book h2+.ser{font-size:22px;display:block;margin-top:10px;color:var(--ember)}
+.book h2+.ser{font-size:22px;display:block;margin-top:10px;color:#EFA15F}
 .book-opts p{font-size:15.5px;opacity:.88;max-width:44ch}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 22px}
 .chips button{min-height:44px;padding:0 20px;border:1px solid rgba(241,236,226,.45);border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:.25s}
