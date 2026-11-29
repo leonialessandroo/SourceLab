@@ -180,11 +180,32 @@ const cTitle = document.getElementById("cmodal-title");
 const slides = [...cmodal.querySelectorAll(".slide")];
 const NAMES = ["Brace — Ristorante", "Ferri & Associati — Commercialisti", "NORDA — Negozio online"];
 let currentConcept = 0;
+// i concept "dal vivo": il sito demo vero, in scala dentro il mockup
+const fitLive = (scr) => {
+  const f = scr.querySelector(".live");
+  if (!f || !scr.clientWidth) return;
+  const w = Number(f.dataset.w), k = scr.clientWidth / w;
+  f.style.width = `${w}px`;
+  f.style.height = `${Math.ceil(scr.clientHeight / k)}px`;
+  f.style.transform = `scale(${k})`;
+  if (!f.src) f.src = f.dataset.src;
+};
+cmodal.querySelectorAll(".live").forEach((f) => {
+  const scr = f.parentElement;
+  const cover = document.createElement("button");
+  cover.type = "button";
+  cover.className = "live-cover";
+  const touch = matchMedia("(hover: none)").matches;
+  cover.innerHTML = `<span>${scr.classList.contains("phone__screen") ? (touch ? "Tocca per provarlo" : "Provalo qui") : "Esplora il sito dal vivo"} →</span>`;
+  cover.addEventListener("click", () => { scr.classList.add("is-live"); f.focus?.(); });
+  scr.append(cover);
+});
 const sizeScreens = () => cmodal.querySelectorAll(".slide.is-on .browser__screen, .slide.is-on .phone__screen")
-  .forEach((s) => s.style.setProperty("--h", `${s.clientHeight}px`));
+  .forEach((s) => { s.style.setProperty("--h", `${s.clientHeight}px`); fitLive(s); });
 const showConcept = (i) => {
   currentConcept = (i + slides.length) % slides.length;
   slides.forEach((s, k) => s.classList.toggle("is-on", k === currentConcept));
+  cmodal.querySelectorAll(".is-live").forEach((s) => s.classList.remove("is-live"));
   cTitle.textContent = NAMES[currentConcept];
   cmodal.scrollTop = 0;
   requestAnimationFrame(sizeScreens);

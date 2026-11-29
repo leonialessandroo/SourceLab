@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>brace — Osteria sulla brace · Concept Source Lab</title>
+<meta name="description" content="Concept dimostrativo di Source Lab: il sito di un'osteria di famiglia che cucina sulla brace di quercia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F1ECE2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- simbolo del marchio: l'arco del forno a legna -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arco" viewBox="0 0 100 100"><path d="M26 92V50a24 24 0 0 1 48 0v42" fill="none" stroke="currentColor" stroke-width="15"/></symbol>
+</svg>
+
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+
+<div class="intro" data-intro aria-hidden="true">
+  <svg class="intro-arco" viewBox="0 0 100 100"><path pathLength="100" d="M26 92V50a24 24 0 0 1 48 0v42"/></svg>
+  <span class="intro-word">brace</span>
+</div>
+
+<div class="demo-tag" aria-hidden="true">Concept · Source Lab</div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" data-hdr>
+  <nav class="nav" aria-label="Principale">
+    <ul class="nav-l">
+      <li><a href="#cucina">La cucina</a></li>
+      <li><a href="#cantina">La cantina</a></li>
+    </ul>
+    <a class="brand" href="#top" aria-label="brace, torna all'inizio">
+      <svg class="arco"><use href="#arco"/></svg>
+    </a>
+    <ul class="nav-r">
+      <li><a href="#menu">Il menu</a></li>
+      <li><a href="#prenota">Prenota</a></li>
+    </ul>
+    <button class="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="drawer" data-burger><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="drawer" id="drawer" data-drawer hidden>
+  <ul>
+    <li><a href="#cucina">La brace</a></li>
+    <li><a href="#pasta">La pasta</a></li>
+    <li><a href="#cantina">La cantina</a></li>
+    <li><a href="#menu">Il menu</a></li>
+    <li><a href="#contatti">Orari e contatti</a></li>
+  </ul>
+  <a class="btn btn-solid" href="#prenota"><span>Prenota un tavolo</span></a>
+</div>
+
+<main id="contenuto">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-t">
+    <p class="eyebrow h-seq">Osteria di famiglia · dal 1994</p>
+    <h1 class="logotype" data-letters aria-label="brace">brace</h1>
+    <p class="hero-sub h-seq">Cucina di casa, cotta sul fuoco di quercia.<br><span class="ser">Pasta tirata a mano e una cantina piccola, scelta bottiglia per bottiglia.</span></p>
+    <div class="hero-cta h-seq">
+      <a class="btn btn-solid" href="#prenota"><span>Prenota un tavolo</span></a>
+      <a class="btn" href="#menu"><span>Il menu</span></a>
+    </div>
+    <p class="status h-seq" data-status aria-live="polite">
+      <svg class="status-arco" aria-hidden="true"><use href="#arco"/></svg>
+      <span class="status-k">Stasera</span>
+      <span class="status-t ser">il fuoco si accende alle 19</span>
+    </p>
+  </div>
+  <figure class="hero-ph">
+    <img src="https://images.unsplash.com/photo-1614119068601-483274e9dcb7?auto=format&fit=crop&w=1400&q=75" alt="Una bistecca sollevata dalla griglia sopra la brace accesa" fetchpriority="high">
+  </figure>
+</section>
+
+<!-- ============ L'ARCO CHE SI APRE ============ -->
+<section class="zoom" data-pin="zoom" aria-label="Benvenuti da brace">
+  <div class="zoom-sticky">
+    <figure class="zoom-ph" data-zoom-ph>
+      <img src="https://images.unsplash.com/photo-1636581563748-dcb80f710950?auto=format&fit=crop&w=1800&q=75" alt="Il fuoco acceso dentro il forno a legna">
+    </figure>
+    <svg class="zoom-arco" data-zoom-arco aria-hidden="true"><path/></svg>
+    <p class="zoom-intro" data-zoom-intro><span class="k">Entrate</span><span class="ser">dalla bocca del nostro forno</span></p>
+    <div class="zoom-txt" data-zoom-txt>
+      <span class="k">Osteria sulla brace</span>
+      <p>Siamo brace</p>
+      <span class="ser">trent'anni accanto al fuoco</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO (si accende allo scroll) ============ -->
+<section class="fill" data-pin="fill">
+  <div class="fill-sticky">
+    <span class="k fill-k">Il nostro modo</span>
+    <p class="fill-text" data-fill>Un fuoco acceso ogni sera, da trent'anni. Legna di quercia, carni scelte dal macellaio di fiducia, pasta tirata a mano ogni mattina e una cantina piccola ma pensata. Qui si mangia <em>piano</em>, come a casa.</p>
+  </div>
+</section>
+
+<!-- ============ IN NUMERI ============ -->
+<section class="stats" aria-labelledby="stats-h">
+  <header class="sec-h reveal">
+    <h2 id="stats-h">brace, in numeri</h2>
+  </header>
+  <div class="stats-row">
+    <div class="stat reveal">
+      <span class="num-big"><span data-count="30">30</span></span>
+      <span class="k">anni di brace</span>
+      <p class="ser">lo stesso fuoco, la stessa famiglia</p>
+    </div>
+    <div class="stat reveal">
+      <span class="num-big"><span data-count="120">120</span></span>
+      <span class="k">etichette in cantina</span>
+      <p class="ser">quasi tutte di piccoli produttori</p>
+    </div>
+    <div class="stat reveal">
+      <span class="num-big"><span data-count="1">1</span></span>
+      <span class="k">fuoco, sempre acceso</span>
+      <p class="ser">dalle sette di sera fino all'ultimo piatto</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ I QUATTRO CAPITOLI ============ -->
+<section class="anime" data-anime>
+  <svg class="filo" aria-hidden="true"><path data-filo-path/><circle class="filo-brace" r="4" data-filo-dot/></svg>
+
+  <!-- 01 La brace -->
+  <article class="anima anima-cucina" id="cucina">
+    <div class="cluster">
+      <img class="c-big rv-img" src="https://images.unsplash.com/photo-1627947063935-55577ec3c2e1?auto=format&fit=crop&w=1100&q=75" alt="Il cuoco gira la carne sulla griglia sopra il fuoco" loading="lazy" data-filo>
+      <img class="c-small rv-img" data-speed="0.10" src="https://images.unsplash.com/photo-1611354609291-69aba96e45df?auto=format&fit=crop&w=600&q=75" alt="Tagli di carne sulla griglia di ghisa" loading="lazy">
+    </div>
+    <div class="txt stagger">
+      <span class="num">01</span>
+      <h2>La brace</h2>
+      <p class="ser">legna di quercia e tanta pazienza</p>
+      <p>Costata, galletto e verdure di stagione, cotti sulla brace che si accende un'ora prima del servizio. Il fuoco decide i tempi, noi lo ascoltiamo.</p>
+      <dl class="hours">
+        <div><dt>Cena</dt><dd>19:00 – 23:30</dd></div>
+        <div><dt>Domenica</dt><dd>anche a pranzo</dd></div>
+      </dl>
+      <a class="lnk" href="#menu">Dalla brace</a>
+    </div>
+  </article>
+
+  <!-- 02 La pasta -->
+  <article class="anima anima-pizza" id="pasta">
+    <div class="txt stagger">
+      <span class="num">02</span>
+      <h2>La pasta</h2>
+      <p class="ser">tirata a mano, ogni mattina</p>
+      <p>Tagliatelle, tortellini e cappellacci fatti al tavolo di legno della cucina, con le uova del contadino e il mattarello della nonna.</p>
+      <a class="lnk" href="#menu">I primi</a>
+    </div>
+    <div class="pizza-fig">
+      <img src="https://images.unsplash.com/photo-1447279506476-3faec8071eee?auto=format&fit=crop&w=1200&q=75" alt="Mani che stendono la sfoglia sul tavolo infarinato" loading="lazy" class="rv-img" data-filo>
+    </div>
+  </article>
+
+  <!-- 03 La cantina -->
+  <article class="anima anima-bar" id="cantina">
+    <div class="txt stagger">
+      <span class="num">03</span>
+      <h2>La cantina</h2>
+      <p class="ser">piccoli produttori, grandi bicchieri</p>
+      <p>Centoventi etichette scelte una per una, al calice e in bottiglia. Chiedete a noi: vi raccontiamo chi c'è dietro ogni vino.</p>
+      <dl class="hours">
+        <div><dt>Al calice</dt><dd>da 5 €</dd></div>
+        <div><dt>Degustazioni</dt><dd>su richiesta</dd></div>
+      </dl>
+      <a class="lnk" href="#menu">La carta dei vini</a>
+    </div>
+    <div class="cluster">
+      <img class="b-big rv-img" src="https://images.unsplash.com/photo-1642340828763-822a676c1da3?auto=format&fit=crop&w=900&q=75" alt="Bottiglie di vino impilate negli scaffali della cantina" loading="lazy" data-filo>
+      <figure class="b-arco reveal" data-speed="0.06">
+        <img class="rv-img" src="https://images.unsplash.com/photo-1625668931397-b9c35f63186b?auto=format&fit=crop&w=700&q=75" alt="Un calice di vino a lume di candela" loading="lazy">
+      </figure>
+      <img class="b-small rv-img" data-speed="0.12" src="https://images.unsplash.com/photo-1562601579-599dec564e06?auto=format&fit=crop&w=600&q=75" alt="Bottiglie in controluce" loading="lazy">
+    </div>
+  </article>
+
+  <!-- 04 La domenica -->
+  <article class="anima anima-colazioni" id="domenica">
+    <div class="cluster">
+      <img class="k-big rv-img" src="https://images.unsplash.com/photo-1463183547458-6a2c760d0912?auto=format&fit=crop&w=1100&q=75" alt="Una lunga tavola di legno apparecchiata per il pranzo" loading="lazy" data-filo>
+      <img class="k-small rv-img" data-speed="0.10" src="https://images.unsplash.com/photo-1688437307687-fe226bddfab1?auto=format&fit=crop&w=600&q=75" alt="Candele accese tra i piatti" loading="lazy">
+    </div>
+    <div class="txt stagger">
+      <span class="num">04</span>
+      <h2>La domenica</h2>
+      <p class="ser">il pranzo lungo, come una volta</p>
+      <p>A mezzogiorno la tavola si allunga: brodo, bolliti, arrosto e una torta della casa. Per le famiglie, i gruppi e chi non ha fretta.</p>
+      <dl class="hours">
+        <div><dt>Pranzo</dt><dd>12:30 – 15:00</dd></div>
+        <div><dt>Gruppi</dt><dd>fino a 30 persone</dd></div>
+      </dl>
+      <a class="lnk" href="#prenota">Prenota la domenica</a>
+    </div>
+  </article>
+</section>
+
+<!-- ============ UNA SERA (galleria orizzontale) ============ -->
+<section class="day" data-pin="day" aria-label="Una sera da brace">
+  <div class="day-sticky">
+    <header class="day-h">
+      <h2>Una sera</h2>
+      <p class="ser">da brace</p>
+      <span class="k day-hint" aria-hidden="true">Scorri →</span>
+    </header>
+    <div class="day-track" data-day-track>
+      <article class="slot">
+        <time>18:00</time>
+        <img src="https://images.unsplash.com/photo-1497098478417-d823ef2eed8e?auto=format&fit=crop&w=700&q=75" alt="Ceppi di quercia che bruciano" loading="lazy">
+        <h3>Si accende la legna</h3>
+        <p class="ser">un'ora di fiamma prima della brace giusta</p>
+      </article>
+      <article class="slot">
+        <time>19:00</time>
+        <img src="https://images.unsplash.com/photo-1625668931397-b9c35f63186b?auto=format&fit=crop&w=700&q=75" alt="Un calice di vino sul tavolo" loading="lazy">
+        <h3>Un calice in cantina</h3>
+        <p class="ser">mentre la sala si riempie</p>
+      </article>
+      <article class="slot">
+        <time>20:00</time>
+        <img src="https://images.unsplash.com/photo-1606091484089-089fa86fad4f?auto=format&fit=crop&w=700&q=75" alt="Pasta fresca tirata a mano" loading="lazy">
+        <h3>I primi</h3>
+        <p class="ser">tagliatelle e tortellini di stamattina</p>
+      </article>
+      <article class="slot">
+        <time>21:00</time>
+        <img src="https://images.unsplash.com/photo-1508615263227-c5d58c1e5821?auto=format&fit=crop&w=700&q=75" alt="Carne sulla griglia con le fiamme" loading="lazy">
+        <h3>Dalla brace</h3>
+        <p class="ser">la costata arriva al tavolo sul tagliere</p>
+      </article>
+      <article class="slot">
+        <time>23:00</time>
+        <img src="https://images.unsplash.com/photo-1745284052234-fef325094fb7?auto=format&fit=crop&w=700&q=75" alt="Candele accese a fine cena" loading="lazy">
+        <h3>Dolce e un amaro</h3>
+        <p class="ser">le candele si abbassano, nessuno ha fretta</p>
+      </article>
+    </div>
+    <div class="day-line" aria-hidden="true"><i data-day-dot></i></div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menus" id="menu">
+  <header class="sec-h reveal">
+    <h2>Il menu</h2>
+    <p class="ser">cambia con le stagioni e con il mercato</p>
+  </header>
+  <ul class="menu-list">
+    <li class="reveal"><a data-cursor="Apri" href="#menu">
+      <span class="n">01</span><span class="t">Menu d'autunno</span><span class="g ser">antipasti, primi e secondi</span><span class="arr" aria-hidden="true">→</span>
+      <img src="https://images.unsplash.com/photo-1606091484089-089fa86fad4f?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy">
+    </a></li>
+    <li class="reveal"><a data-cursor="Apri" href="#menu">
+      <span class="n">02</span><span class="t">Dalla brace</span><span class="g ser">carni al peso e verdure</span><span class="arr" aria-hidden="true">→</span>
+      <img src="https://images.unsplash.com/photo-1611354609291-69aba96e45df?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy">
+    </a></li>
+    <li class="reveal"><a data-cursor="Apri" href="#menu">
+      <span class="n">03</span><span class="t">Carta dei vini</span><span class="g ser">al calice e in bottiglia</span><span class="arr" aria-hidden="true">→</span>
+      <img src="https://images.unsplash.com/photo-1562601579-599dec564e06?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy">
+    </a></li>
+    <li class="reveal"><a data-cursor="Apri" href="#menu">
+      <span class="n">04</span><span class="t">Il pranzo della domenica</span><span class="g ser">a mezzogiorno</span><span class="arr" aria-hidden="true">→</span>
+      <img src="https://images.unsplash.com/photo-1463183547458-6a2c760d0912?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy">
+    </a></li>
+  </ul>
+</section>
+
+<!-- ============ PRENOTA ============ -->
+<section class="book" id="prenota">
+  <div class="book-in reveal">
+    <div>
+      <h2>Prenota</h2>
+      <p class="ser">un tavolo vicino al fuoco</p>
+    </div>
+    <div class="book-opts">
+      <p>Scegli quando venire: il messaggio si compone da solo e ti confermiamo il tavolo in giornata.</p>
+      <div class="chips" role="radiogroup" aria-label="Quando vuoi venire">
+        <button role="radio" aria-checked="true" data-area="Cena">Cena</button>
+        <button role="radio" aria-checked="false" data-area="Pranzo della domenica">Pranzo della domenica</button>
+        <button role="radio" aria-checked="false" data-area="Cena di gruppo">Cena di gruppo</button>
+      </div>
+      <pre class="book-msg" data-msg aria-live="polite"></pre>
+      <div class="book-cta">
+        <a class="btn btn-light" data-book data-cursor="Invia" href="#prenota"><span>Invia la richiesta</span></a>
+        <span class="tel">Concept dimostrativo: nessun messaggio viene inviato.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATTI ============ -->
+<section class="info" id="contatti">
+  <div class="info-col reveal">
+    <h2>Dove siamo</h2>
+    <div class="addr">
+      <div><span class="k">L'osteria</span>Nel centro storico<br>Indirizzo di esempio</div>
+      <div><span class="k">Parcheggio</span>A due passi<br>in piazza</div>
+    </div>
+    <a class="lnk" data-cursor="Mappa" href="#contatti">Apri la mappa</a>
+  </div>
+  <div class="info-col reveal">
+    <h2>Orari</h2>
+    <table class="tbl">
+      <tr><th scope="row">Cena</th><td>Martedì – Sabato<br>19:00 – 23:30</td></tr>
+      <tr><th scope="row">Domenica</th><td>Pranzo 12:30 – 15:00</td></tr>
+      <tr><th scope="row">Lunedì</th><td>Riposo: il fuoco si spegne</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <svg class="arco" aria-hidden="true"><use href="#arco"/></svg>
+  <p class="ftr-word">Siamo brace</p>
+  <div class="ftr-row">
+    <span>Osteria sulla brace · dal 1994</span>
+    <span>Concept dimostrativo di <a href="../../index.html" target="_top">Source Lab</a></span>
+    <span>© <span data-year>2026</span> brace</span>
+  </div>
+</footer>
+
+<script src="main.js?v=1" defer></script>
+</body>
+</html>

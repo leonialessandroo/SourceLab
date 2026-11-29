@@ -437,3 +437,19 @@ em { font-family: inherit; font-style: normal; }
 .ed-note--quote { margin-top: 32px; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -.02em; color: var(--fg); }
 .ed-note--quote a { color: var(--primary); border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: opacity .3s; }
 .ed-note--quote a:hover { opacity: .7; }
+
+/* ---------- Concept dal vivo: il sito demo dentro il mockup ---------- */
+.browser__bar { position: relative; }
+.browser__open { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: #c6ff3d; text-decoration: none; padding: 3px 8px; border: 1px solid rgba(198,255,61,.35); border-radius: 6px; transition: background-color .25s, color .25s; }
+.browser__open:hover { background: #c6ff3d; color: #0d0d0d; }
+.browser__screen--live, .phone__screen--live { background: #f1ece2; }
+.live { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #f1ece2; }
+.is-live > .live { pointer-events: auto; }
+.live-cover { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6%; background: linear-gradient(180deg, rgba(13,13,13,0) 55%, rgba(13,13,13,.45)); border: 0; cursor: pointer; transition: opacity .4s; }
+.live-cover span { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--sans, "Geist", system-ui); letter-spacing: .02em; color: #0d0d0d; background: #c6ff3d; padding: 12px 18px; border-radius: 999px; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.live-cover:hover span { transform: translateY(-3px); }
+.phone__screen--live .live-cover span { font-size: 11px; padding: 9px 13px; }
+.is-live > .live-cover { opacity: 0; pointer-events: none; }
+.case__arco { width: 54px; height: 54px; margin-bottom: 14px; }
+.case__arco path { fill: none; stroke: #d9772b; stroke-width: 15; }
+.case--brace .case__idLogo { align-content: center; }
