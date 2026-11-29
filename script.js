@@ -190,16 +190,66 @@ const fitLive = (scr) => {
   f.style.transform = `scale(${k})`;
   if (!f.src) f.src = f.dataset.src;
 };
-cmodal.querySelectorAll(".live").forEach((f) => {
+/* Visita automatica: il prototipo scorre da solo, lentamente.
+   Un clic ti dà il comando; dopo qualche secondo senza toccarlo riparte da dove sei. */
+const touchUI = matchMedia("(hover: none)").matches;
+const lives = [...cmodal.querySelectorAll(".live")].map((f) => {
   const scr = f.parentElement;
+  const phone = scr.classList.contains("phone__screen");
   const cover = document.createElement("button");
   cover.type = "button";
   cover.className = "live-cover";
-  const touch = matchMedia("(hover: none)").matches;
-  cover.innerHTML = `<span>${scr.classList.contains("phone__screen") ? (touch ? "Tocca per provarlo" : "Provalo qui") : "Esplora il sito dal vivo"} →</span>`;
-  cover.addEventListener("click", () => { scr.classList.add("is-live"); f.focus?.(); });
+  cover.innerHTML = `<span><i class="live-dot"></i>${touchUI ? "Tocca" : "Clicca"} per ${phone ? "provarlo" : "esplorarlo tu"}</span>`;
   scr.append(cover);
+  const L = { f, scr, y: 0, idle: 0, hold: 0, seen: false, speed: phone ? 95 : 80 };
+  const wake = () => { L.idle = performance.now(); };
+  cover.addEventListener("click", () => {
+    scr.classList.add("is-live");
+    wake();
+    f.focus?.();
+  });
+  // ogni gesto dentro il prototipo rimanda la ripresa della visita
+  f.addEventListener("load", () => {
+    const w = f.contentWindow;
+    ["wheel", "pointermove", "pointerdown", "touchstart", "keydown"].forEach((ev) => w.addEventListener(ev, wake, { passive: true }));
+    L.y = 0;
+    L.hold = performance.now() + 2800; // lascia finire l'intro del sito
+  });
+  return L;
 });
+const visIO = new IntersectionObserver((es) => es.forEach((e) => {
+  const L = lives.find((l) => l.scr === e.target);
+  if (L) L.seen = e.isIntersecting;
+}), { root: cmodal, threshold: 0.25 });
+lives.forEach((L) => visIO.observe(L.scr));
+let lastT = performance.now();
+(function autoplay(t) {
+  const dt = Math.min(64, t - lastT) / 1000;
+  lastT = t;
+  if (cmodal.classList.contains("is-open") && !reduceMotion) {
+    lives.forEach((L) => {
+      const w = L.f.contentWindow, d = L.f.contentDocument;
+      if (!L.seen || !w || !d || !d.body || !L.scr.closest(".slide.is-on")) return;
+      if (L.scr.classList.contains("is-live")) {
+        if (t - L.idle < 6000) return;
+        L.scr.classList.remove("is-live"); // nessun gesto da un po': riparte la visita
+        L.y = w.scrollY;
+      }
+      if (t < L.hold) return;
+      const max = d.documentElement.scrollHeight - w.innerHeight;
+      if (L.y >= max - 1) { // in fondo: pausa, poi si ricomincia dall'inizio
+        L.y = 0;
+        L.hold = t + 1800;
+        w.scrollTo({ top: 0, behavior: "instant" });
+        return;
+      }
+      L.y = Math.min(max, L.y + L.speed * dt);
+      if (L.y >= max - 1) L.hold = t + 2500;
+      w.scrollTo({ top: Math.round(L.y), behavior: "instant" });
+    });
+  }
+  requestAnimationFrame(autoplay);
+})(lastT);
 const sizeScreens = () => cmodal.querySelectorAll(".slide.is-on .browser__screen, .slide.is-on .phone__screen")
   .forEach((s) => { s.style.setProperty("--h", `${s.clientHeight}px`); fitLive(s); });
 const showConcept = (i) => {
