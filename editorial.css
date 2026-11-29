@@ -345,7 +345,7 @@ em { font-family: inherit; font-style: normal; }
    ============================================================ */
 .case--brace { --cb: #2f3b2b; --cf: #f1ece2; --ca: #8f3f22; --cdark: #8f3f22; --clight: #f1ece2; --hd: var(--c1-head); --bd: var(--c1-body); }
 .case--ferri { --cb: #0d0d0d; --cf: #fafaf8; --ca: #8a8a85; --cdark: #0d0d0d; --clight: #fafaf8; --hd: var(--c2-head); --bd: var(--c2-body); }
-.case--norda { --cb: #e9e3d8; --cf: #111111; --ca: #8c7a5b; --cdark: #111111; --clight: #f7f6f2; --hd: var(--c3-head); --bd: var(--c3-body); }
+.case--norda { --cb: #f2f2f0; --cf: #0b0b0b; --ca: #2f4bff; --cdark: #0b0b0b; --clight: #ffffff; --hd: var(--c3-head); --bd: var(--c3-body); }
 
 /* copertina nei colori del cliente, con il logo in grande */
 .case__cover {
@@ -357,7 +357,8 @@ em { font-family: inherit; font-style: normal; }
 .case__logo { font-family: var(--hd); font-weight: 500; font-size: clamp(64px, 13vw, 220px); line-height: .92; letter-spacing: -.04em; }
 .case--brace .case__logo { font-variation-settings: "opsz" 144; }
 .case--ferri .case__logo { font-size: clamp(48px, 9vw, 160px); letter-spacing: -.02em; font-weight: 400; }
-.case--norda .case__logo { font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; letter-spacing: .22em; }
+.case--norda .case__logo { font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 900; letter-spacing: -.03em; display: inline-flex; align-items: center; gap: .12em; }
+.case__nord { width: .42em; height: .42em; fill: currentColor; }
 .case__coverBottom {
   display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 56px; align-items: end;
   padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--cf) 22%, transparent);
@@ -413,8 +414,8 @@ em { font-family: inherit; font-style: normal; }
 .case--brace .ui-tag { font-family: var(--c1-body); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8f3f22; }
 .case--ferri .ui-btn { font-family: var(--c2-body); font-size: 15px; padding: 16px 28px; background: #0d0d0d; color: #fafaf8; letter-spacing: .02em; }
 .case--ferri .ui-tag { font-family: var(--c2-mono); font-size: 12px; color: #3a3a37; border-bottom: 1px solid #0d0d0d; padding-bottom: 6px; }
-.case--norda .ui-btn { font-family: var(--c3-head); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 18px 30px; background: #111; color: #fff; border-radius: 4px; }
-.case--norda .ui-tag { font-family: var(--c3-body); font-size: 12px; font-weight: 600; padding: 6px 12px; background: #fff; color: #111; }
+.case--norda .ui-btn { font-family: var(--c3-head); font-weight: 700; font-size: 13px; padding: 15px 28px; background: #0b0b0b; color: #fff; border-radius: 999px; }
+.case--norda .ui-tag { font-family: var(--c3-body); font-size: 12px; font-weight: 700; padding: 4px 9px; background: #2f4bff; color: #fff; }
 
 /* prossimo concept: il nome è scritto con il carattere di quel cliente */
 .case__next--brace b { font-family: var(--c1-head); font-variation-settings: "opsz" 144; font-weight: 500; }

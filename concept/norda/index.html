@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORDA — Drop 07 · Concept Source Lab</title>
+<meta name="description" content="Concept dimostrativo di Source Lab: il negozio online di un marchio streetwear.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- simbolo: la freccia del nord -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nord" viewBox="0 0 24 24"><path d="M12 1.5 21.5 22 12 16.6 2.5 22Z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ============ BARRA ANNUNCI ============ -->
+<div class="bar" role="region" aria-label="Avvisi">
+  <div class="bar-msgs" data-msgs>
+    <span class="is-on">Spedizione gratuita sopra gli 80 €</span>
+    <span>Resi gratuiti entro 30 giorni</span>
+    <span>Drop 07 · solo online</span>
+  </div>
+  <p class="bar-count"><span>Il drop chiude tra</span> <b data-count>00:00:00</b></p>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" data-hdr>
+  <nav class="nav" aria-label="Principale">
+    <button class="burger" aria-label="Apri il menu" data-burger><span></span><span></span></button>
+    <ul class="nav-l">
+      <li><a href="#shop" data-filter-link="tutto">Shop</a></li>
+      <li><a href="#uomo">Uomo</a></li>
+      <li><a href="#donna">Donna</a></li>
+      <li><a href="#shop" class="hl" data-filter-link="saldi">Saldi</a></li>
+    </ul>
+    <a class="logo" href="#top" aria-label="NORDA, torna all'inizio">NORDA<svg><use href="#nord"/></svg></a>
+    <div class="nav-r">
+      <button class="ico" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="ico" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg></button>
+      <button class="ico bag" aria-label="Carrello" data-open-cart><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><i data-bag-n>0</i></button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1721713168896-11db10d9740b?auto=format&fit=crop&w=2000&q=75" alt="Ragazza con cappellino seduta in strada, di notte, tra le insegne accese" fetchpriority="high">
+  <div class="hero-in">
+    <p class="hero-k">Collezione inverno · Drop 07</p>
+    <h1 class="hero-h" data-split>Fuori dal freddo</h1>
+    <p class="hero-sub">Felpe pesanti, piumini e cargo. Quantità limitate, poi non tornano.</p>
+    <a class="btn" href="#shop"><span>Scopri il drop</span></a>
+  </div>
+  <span class="hero-scroll" aria-hidden="true">Scorri</span>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="shop" id="shop">
+  <div class="shop-h">
+    <h2>Drop 07 <sup data-shown>12</sup></h2>
+    <div class="chips" role="tablist" aria-label="Filtra i prodotti">
+      <button role="tab" aria-selected="true" data-filter="tutto">Tutto</button>
+      <button role="tab" aria-selected="false" data-filter="felpe">Felpe</button>
+      <button role="tab" aria-selected="false" data-filter="tshirt">T-shirt</button>
+      <button role="tab" aria-selected="false" data-filter="giacche">Giacche</button>
+      <button role="tab" aria-selected="false" data-filter="pantaloni">Pantaloni</button>
+      <button role="tab" aria-selected="false" data-filter="saldi" class="chip-hl">Saldi</button>
+    </div>
+  </div>
+  <div class="grid" data-grid></div>
+</section>
+
+<!-- ============ NASTRO ============ -->
+<div class="tape" aria-hidden="true">
+  <div class="tape-row"><span>NORDA</span><svg><use href="#nord"/></svg><span>Drop 07</span><svg><use href="#nord"/></svg><span>Fuori dal freddo</span><svg><use href="#nord"/></svg><span>NORDA</span><svg><use href="#nord"/></svg><span>Drop 07</span><svg><use href="#nord"/></svg><span>Fuori dal freddo</span><svg><use href="#nord"/></svg></div>
+</div>
+
+<!-- ============ UOMO / DONNA ============ -->
+<section class="split">
+  <a class="split-c" id="uomo" href="#shop">
+    <img src="https://images.unsplash.com/photo-1626408456883-d204eb57c763?auto=format&fit=crop&w=1200&q=75" alt="Ragazzo con felpa nera e berretto" loading="lazy">
+    <span class="split-t">Uomo</span>
+    <span class="split-a">Vedi tutto →</span>
+  </a>
+  <a class="split-c" id="donna" href="#shop">
+    <img src="https://images.unsplash.com/photo-1691177203357-4aa58e87af79?auto=format&fit=crop&w=1200&q=75" alt="Ragazza seduta sullo skateboard" loading="lazy">
+    <span class="split-t">Donna</span>
+    <span class="split-a">Vedi tutto →</span>
+  </a>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="mani">
+  <p class="mani-t" data-words>Niente stagioni, niente magazzino. Disegniamo poco, produciamo in piccole serie e quando un pezzo finisce, finisce davvero.</p>
+  <ul class="mani-l">
+    <li><b>48 h</b><span>spedizione in tutta Italia</span></li>
+    <li><b>30 gg</b><span>per cambiare idea</span></li>
+    <li><b>300</b><span>pezzi per ogni modello</span></li>
+  </ul>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="crew">
+  <div class="crew-h">
+    <h2>#nordacrew</h2>
+    <p>Taggaci per finire qui.</p>
+  </div>
+  <div class="crew-track" data-crew>
+    <div class="crew-row">
+      <img src="https://images.unsplash.com/photo-1779676086744-a83b1f0e00bd?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1788035839158-44d85a6e8083?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1779406166839-2a89ecee351e?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1482859454392-1b5326395032?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1779675788296-e268de59beeb?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="ftr-top">
+    <form class="news" data-news>
+      <h3>Entra nella lista</h3>
+      <p>Avvisi sui drop 24 ore prima di tutti. Niente spam.</p>
+      <div class="news-f">
+        <input type="email" placeholder="La tua email" aria-label="La tua email" required>
+        <button type="submit">Iscriviti</button>
+      </div>
+      <small data-news-ok hidden>Fatto: sei nella lista (demo, nessuna email salvata).</small>
+    </form>
+    <div class="ftr-cols">
+      <div><h4>Aiuto</h4><a href="#top">Spedizioni</a><a href="#top">Resi e cambi</a><a href="#top">Guida alle taglie</a></div>
+      <div><h4>NORDA</h4><a href="#top">Chi siamo</a><a href="#top">Negozi</a><a href="#top">Lavora con noi</a></div>
+      <div><h4>Legale</h4><a href="#top">Privacy</a><a href="#top">Cookie</a><a href="#top">Termini</a></div>
+    </div>
+  </div>
+  <p class="ftr-word" data-split aria-label="NORDA">NORDA</p>
+  <div class="ftr-row"><span>Concept dimostrativo di <a href="../../index.html" target="_top">Source Lab</a></span><span>© <span data-year>2026</span> NORDA</span></div>
+</footer>
+
+<!-- ============ CARRELLO ============ -->
+<div class="veil" data-veil hidden></div>
+<aside class="cart" data-cart aria-label="Carrello" aria-hidden="true">
+  <header class="cart-h"><h3>Carrello <span data-cart-n>(0)</span></h3><button class="ico" aria-label="Chiudi il carrello" data-close-cart><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <div class="ship"><p data-ship-t>Aggiungi 80 € per la spedizione gratuita</p><i><b data-ship-bar></b></i></div>
+  <ul class="cart-l" data-cart-list><li class="cart-empty">Il carrello è vuoto.</li></ul>
+  <footer class="cart-f">
+    <p><span>Totale</span><b data-total>0 €</b></p>
+    <button class="btn btn-full" data-checkout><span>Vai alla cassa</span></button>
+    <small>Concept dimostrativo: nessun pagamento reale.</small>
+  </footer>
+</aside>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<div class="demo-tag" aria-hidden="true">Concept · Source Lab</div>
+
+<script src="main.js?v=1" defer></script>
+</body>
+</html>
