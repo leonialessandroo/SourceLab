@@ -54,8 +54,8 @@
 
 /* i siti scorrono da soli, avanti e indietro; si fermano col mouse sopra */
 .page { position: absolute; left: 0; right: 0; top: 0; }
-.slide.is-on .page { animation: pageScroll 12s cubic-bezier(.45,0,.55,1) infinite alternate; }
-.slide.is-on .phone .page { animation-duration: 10s; animation-delay: -2s; }
+.slide.is-on .page { animation: pageScroll 8s cubic-bezier(.45,0,.55,1) infinite alternate; }
+.slide.is-on .phone .page { animation-duration: 7s; animation-delay: -1.5s; }
 .devices:hover .page { animation-play-state: paused; }
 @keyframes pageScroll { 0%, 10% { transform: translateY(0); } 90%, 100% { transform: translateY(calc(-100% + var(--h, 400px))); } }
 

@@ -206,7 +206,7 @@ const lives = [...cmodal.querySelectorAll(".live")].map((f) => {
   cover.className = "live-cover";
   cover.innerHTML = `<span><i class="live-dot"></i>${EN ? `${touchUI ? "Tap" : "Click"} to ${phone ? "try it" : "explore it yourself"}` : `${touchUI ? "Tocca" : "Clicca"} per ${phone ? "provarlo" : "esplorarlo tu"}`}</span>`;
   scr.append(cover);
-  const L = { f, scr, y: 0, idle: 0, hold: 0, seen: false, speed: phone ? 150 : 130 };
+  const L = { f, scr, y: 0, idle: 0, hold: 0, seen: false, speed: phone ? 220 : 200 };
   const wake = () => { L.idle = performance.now(); };
   cover.addEventListener("click", () => {
     scr.classList.add("is-live");
@@ -314,7 +314,7 @@ if (canHover) csCards.forEach((card) => {
   const roll = (now) => {
     const w = f?.contentWindow;
     if (w && w.document?.body) {
-      const y = Math.max(0, (now - t0 - 450) / 1000) * 190;   // ✏️ velocità: 190px al secondo, dopo una pausa
+      const y = Math.max(0, (now - t0 - 350) / 1000) * 280;   // ✏️ velocità: 280px al secondo, dopo una pausa
       w.scrollTo({ top: y % Math.max(1, w.document.documentElement.scrollHeight - w.innerHeight), behavior: "instant" });
     }
     raf = requestAnimationFrame(roll);
