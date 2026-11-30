@@ -1,0 +1,11 @@
+# Source Lab — https://sourcelab.it
+# Content-Signal: come possono essere usati i contenuti del sito
+#   search   = indicizzazione nei motori di ricerca
+#   ai-input = usare le pagine per rispondere a una domanda (con link al sito)
+#   ai-train = usare le pagine per addestrare modelli di intelligenza artificiale
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /concept/
+
+Sitemap: https://sourcelab.it/sitemap.xml

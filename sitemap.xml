@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://sourcelab.it/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sourcelab.it/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sourcelab.it/en/" />
+  </url>
+  <url>
+    <loc>https://sourcelab.it/chi-siamo.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sourcelab.it/chi-siamo.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sourcelab.it/en/about.html" />
+  </url>
+  <url>
+    <loc>https://sourcelab.it/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sourcelab.it/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sourcelab.it/en/" />
+  </url>
+  <url>
+    <loc>https://sourcelab.it/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sourcelab.it/chi-siamo.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sourcelab.it/en/about.html" />
+  </url>
+</urlset>

@@ -1,0 +1,47 @@
+# Source Lab
+
+> Source Lab è uno studio digitale di Verona (Italia) che progetta e sviluppa siti web, e-commerce e landing page su misura, senza template. Un solo referente per il cliente, preventivi chiari. Lavoriamo anche a distanza, in videochiamata. Sito disponibile in italiano e in inglese.
+
+Contatti: studio@sourcelab.it · +39 351 911 6103 · Verona, Italia
+
+## Pagine principali
+
+- [Home (italiano)](https://sourcelab.it/): servizi, concept dimostrativi, pacchetti, domande frequenti e modulo di contatto
+- [Chi siamo](https://sourcelab.it/chi-siamo.html): lo studio e le tre persone del team
+- [Home (English)](https://sourcelab.it/en/): English version of the homepage
+- [About (English)](https://sourcelab.it/en/about.html): the studio and the team, in English
+- [Contatti](https://sourcelab.it/#contatti): modulo per chiedere un preventivo o una call gratuita
+
+## Servizi
+
+- Siti web su misura: progettati e scritti da zero
+- E-commerce: catalogo, pagamenti, ordini e spedizioni
+- Landing page: una pagina, un obiettivo
+- Identità visiva: logo, caratteri, colori
+- SEO e velocità
+- Manutenzione: hosting, dominio, backup, sicurezza e assistenza diretta
+
+## Pacchetti
+
+I prezzi si danno su preventivo, perché ogni progetto è diverso.
+
+- Landing Page: 1 pagina su misura, modulo contatti, online in circa 2 settimane
+- Sito Aziendale: fino a 6 pagine, blog gestibile dal cliente, online in circa 4 settimane
+- E-commerce: catalogo e pagamenti, ordini e spedizioni, online in circa 6 settimane
+- Manutenzione: hosting e dominio, backup e sicurezza, assistenza diretta
+
+## Domande frequenti
+
+- Quanto tempo serve? Da 2 a 6 settimane, in base al pacchetto.
+- Potrò modificare il sito da solo? Sì, con un pannello semplice; mostriamo come usarlo.
+- Come si paga? 50% all'avvio e 50% alla pubblicazione.
+
+## Team
+
+- Alessandro Leoni: sviluppo web e UI/UX
+- Ruben Montresor: relazioni con i clienti
+- Lorenzo Brutto: amministrazione e finanza
+
+## Optional
+
+- I concept nella home (Brace, Ferri & Associati, NORDA) sono progetti dimostrativi: nomi e attività sono di esempio.

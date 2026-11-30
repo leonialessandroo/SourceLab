@@ -17,6 +17,10 @@
   <link rel="stylesheet" href="../concepts.css?v=8" />
   <link rel="stylesheet" href="../editorial.css?v=17" />
   <link rel="stylesheet" href="../motion.css?v=11" />
+  <!-- dati strutturati: chi siamo, servizi, contatti (li leggono Google e gli assistenti AI) -->
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://sourcelab.it/#org","name":"Source Lab","alternateName":"SOURCE LAB","url":"https://sourcelab.it/","description":"Digital studio in Verona, Italy, that designs and builds custom websites, online stores and landing pages.","email":"studio@sourcelab.it","telephone":"+39 351 911 6103","address":{"@type":"PostalAddress","addressLocality":"Verona","addressRegion":"VR","addressCountry":"IT"},"areaServed":[{"@type":"Country","name":"Italy"}],"availableLanguage":["it","en"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"studio@sourcelab.it","telephone":"+39 351 911 6103","availableLanguage":["it","en"]},"founder":[{"@type":"Person","name":"Alessandro Leoni"},{"@type":"Person","name":"Ruben Montresor"},{"@type":"Person","name":"Lorenzo Brutto"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Packages","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing Page","description":"One custom page with a contact form, live in about 2 weeks.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business Website","description":"Up to 6 pages with a blog you can manage, live in about 4 weeks.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"E-commerce","description":"Catalogue, payments, orders and shipping, live in about 6 weeks.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Maintenance","description":"Hosting and domain, backups and security, direct support.","provider":{"@id":"https://sourcelab.it/#org"}}}]}},{"@type":"WebSite","@id":"https://sourcelab.it/#site","url":"https://sourcelab.it/","name":"Source Lab","inLanguage":["it","en"],"publisher":{"@id":"https://sourcelab.it/#org"}},{"@type":"WebPage","url":"https://sourcelab.it/en/","name":"SOURCE LAB — Custom-built websites","inLanguage":"en","isPartOf":{"@id":"https://sourcelab.it/#site"},"about":{"@id":"https://sourcelab.it/#org"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"From 2 to 6 weeks, depending on the package."}},{"@type":"Question","name":"Can I edit it myself?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a simple panel. We'll show you how to use it."}},{"@type":"Question","name":"How does payment work?","acceptedAnswer":{"@type":"Answer","text":"50% at the start and 50% at launch."}}]}]}
+  </script>
 </head>
 <body>
 
@@ -210,7 +214,7 @@
             <details><summary>How does payment work?<span>+</span></summary><p>50% at the start and 50% at launch.</p></details>
           </div>
         </div>
-        <form class="form" id="contact-form">
+        <form class="form" id="contact-form" toolname="request_quote" tooldescription="Ask Source Lab for a quote or a free call: project type, name, email and an optional short description.">
           <fieldset class="choices">
             <legend>What do you need?</legend>
             <label><input type="radio" name="servizio" value="Landing Page" /><span>Landing Page</span></label>

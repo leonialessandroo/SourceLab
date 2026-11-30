@@ -18,6 +18,10 @@
   <link rel="stylesheet" href="concepts.css?v=8" />
   <link rel="stylesheet" href="editorial.css?v=17" />
   <link rel="stylesheet" href="motion.css?v=11" />
+  <!-- dati strutturati: chi siamo, servizi, contatti (li leggono Google e gli assistenti AI) -->
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://sourcelab.it/#org","name":"Source Lab","alternateName":"SOURCE LAB","url":"https://sourcelab.it/","description":"Studio digitale di Verona che progetta e sviluppa siti web, e-commerce e landing page su misura.","email":"studio@sourcelab.it","telephone":"+39 351 911 6103","address":{"@type":"PostalAddress","addressLocality":"Verona","addressRegion":"VR","addressCountry":"IT"},"areaServed":[{"@type":"Country","name":"Italia"}],"availableLanguage":["it","en"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"studio@sourcelab.it","telephone":"+39 351 911 6103","availableLanguage":["it","en"]},"founder":[{"@type":"Person","name":"Alessandro Leoni"},{"@type":"Person","name":"Ruben Montresor"},{"@type":"Person","name":"Lorenzo Brutto"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Pacchetti","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing Page","description":"Una pagina su misura con modulo contatti, online in circa 2 settimane.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sito Aziendale","description":"Fino a 6 pagine con blog gestibile dal cliente, online in circa 4 settimane.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"E-commerce","description":"Catalogo, pagamenti, ordini e spedizioni, online in circa 6 settimane.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Manutenzione","description":"Hosting e dominio, backup e sicurezza, assistenza diretta.","provider":{"@id":"https://sourcelab.it/#org"}}}]}},{"@type":"WebSite","@id":"https://sourcelab.it/#site","url":"https://sourcelab.it/","name":"Source Lab","inLanguage":["it","en"],"publisher":{"@id":"https://sourcelab.it/#org"}},{"@type":"WebPage","url":"https://sourcelab.it/","name":"SOURCE LAB — Siti web su misura","inLanguage":"it","isPartOf":{"@id":"https://sourcelab.it/#site"},"about":{"@id":"https://sourcelab.it/#org"}},{"@type":"FAQPage","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Quanto tempo serve?","acceptedAnswer":{"@type":"Answer","text":"Da 2 a 6 settimane, in base al pacchetto."}},{"@type":"Question","name":"Potrò modificarlo da solo?","acceptedAnswer":{"@type":"Answer","text":"Sì, con un pannello semplice. Ti mostriamo come usarlo."}},{"@type":"Question","name":"Come si paga?","acceptedAnswer":{"@type":"Answer","text":"50% all'avvio e 50% alla pubblicazione."}}]}]}
+  </script>
 </head>
 <body>
 
@@ -211,7 +215,7 @@
             <details><summary>Come si paga?<span>+</span></summary><p>50% all'avvio e 50% alla pubblicazione.</p></details>
           </div>
         </div>
-        <form class="form" id="contact-form">
+        <form class="form" id="contact-form" toolname="richiedi_preventivo" tooldescription="Chiede un preventivo o una call gratuita a Source Lab: tipo di progetto, nome, email e due righe facoltative sul progetto.">
           <fieldset class="choices">
             <legend>Di cosa hai bisogno?</legend>
             <label><input type="radio" name="servizio" value="Landing Page" /><span>Landing Page</span></label>
