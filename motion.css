@@ -165,3 +165,21 @@ html.pt-in body::after { content: ""; position: fixed; inset: 0; z-index: 299; b
 .scroll-hint .mouse-ico::after { top: 4px; height: 5px; }
 @media (hover: none) { .scroll-hint .mouse-ico { display: none; } .scroll-hint .finger-ico { width: 18px; height: 24px; } .scroll-hint .finger-ico svg { width: 18px; height: 18px; } }
 @media (prefers-reduced-motion: reduce) { .mouse-ico::after, .finger-ico svg, .finger-ico::before { animation: none; } }
+
+/* ---------- HERO: scritte da videocamera anni '90 sopra il video ---------- */
+.hero .vhs { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1.2s; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.88);
+  text-shadow: 1.5px 0 rgba(255,40,90,.55), -1.5px 0 rgba(40,140,255,.55); }
+.hero.has-video .vhs { opacity: 1; }
+.vhs > span { position: absolute; }
+.vhs__play { left: var(--pad, 24px); top: 92px; font-size: clamp(18px, 1.8vw, 26px); }
+.vhs__play i { font-style: normal; animation: vhs-blink 1.1s steps(1) infinite; }
+.vhs__scene { left: var(--pad, 24px); top: calc(92px + clamp(28px, 2.6vw, 38px)); font-size: 12px; color: #c6ff3d; text-shadow: none; }
+.vhs__sp { right: var(--pad, 24px); top: 92px; font-size: clamp(18px, 1.8vw, 26px); text-align: right; }
+.vhs__sp b { display: block; margin-top: 6px; font-weight: 400; font-size: 11px; color: rgba(255,255,255,.6); text-shadow: none; }
+.vhs__tc { right: var(--pad, 24px); top: calc(92px + clamp(52px, 4.4vw, 64px)); font-size: 13px; text-shadow: none; color: rgba(255,255,255,.7); }
+@keyframes vhs-blink { 50% { opacity: 0; } }
+@media (max-width: 700px) { .vhs__play, .vhs__sp { top: 78px; font-size: 16px; } .vhs__scene { top: 104px; } .vhs__tc { top: 124px; } .vhs__sp b { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vhs__play i { animation: none; } }
+.vhs__scene, .vhs__tc, .vhs__sp b { background: rgba(5,5,7,.62); padding: 3px 7px; }
+.vhs__scene, .vhs__tc { margin-left: -7px; }
+.vhs__tc { margin: 0 -7px 0 0; }

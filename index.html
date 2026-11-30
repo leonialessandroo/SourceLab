@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="style.css?v=10" />
   <link rel="stylesheet" href="concepts.css?v=10" />
   <link rel="stylesheet" href="editorial.css?v=23" />
-  <link rel="stylesheet" href="motion.css?v=12" />
+  <link rel="stylesheet" href="motion.css?v=14" />
   <!-- dati strutturati: chi siamo, servizi, contatti (li leggono Google e gli assistenti AI) -->
   <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://sourcelab.it/#org","name":"Source Lab","alternateName":"SOURCE LAB","url":"https://sourcelab.it/","description":"Studio digitale di Verona che progetta e sviluppa siti web, e-commerce e landing page su misura.","email":"studio@sourcelab.it","telephone":"+39 351 911 6103","address":{"@type":"PostalAddress","addressLocality":"Verona","addressRegion":"VR","addressCountry":"IT"},"areaServed":[{"@type":"Country","name":"Italia"}],"availableLanguage":["it","en"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"studio@sourcelab.it","telephone":"+39 351 911 6103","availableLanguage":["it","en"]},"founder":[{"@type":"Person","name":"Alessandro Leoni"},{"@type":"Person","name":"Ruben Montresor"},{"@type":"Person","name":"Lorenzo Brutto"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Pacchetti","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing Page","description":"Una pagina su misura con modulo contatti, online in circa 2 settimane.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sito Aziendale","description":"Fino a 6 pagine con blog gestibile dal cliente, online in circa 4 settimane.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"E-commerce","description":"Catalogo, pagamenti, ordini e spedizioni, online in circa 6 settimane.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Manutenzione","description":"Hosting e dominio, backup e sicurezza, assistenza diretta.","provider":{"@id":"https://sourcelab.it/#org"}}}]}},{"@type":"WebSite","@id":"https://sourcelab.it/#site","url":"https://sourcelab.it/","name":"Source Lab","inLanguage":["it","en"],"publisher":{"@id":"https://sourcelab.it/#org"}},{"@type":"WebPage","url":"https://sourcelab.it/","name":"SOURCE LAB — Siti web su misura","inLanguage":"it","isPartOf":{"@id":"https://sourcelab.it/#site"},"about":{"@id":"https://sourcelab.it/#org"}},{"@type":"FAQPage","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Quanto tempo serve?","acceptedAnswer":{"@type":"Answer","text":"Da 2 a 6 settimane, in base al pacchetto."}},{"@type":"Question","name":"Potrò modificarlo da solo?","acceptedAnswer":{"@type":"Answer","text":"Sì, con un pannello semplice. Ti mostriamo come usarlo."}},{"@type":"Question","name":"Come si paga?","acceptedAnswer":{"@type":"Answer","text":"50% all'avvio e 50% alla pubblicazione."}}]}]}
@@ -75,10 +75,17 @@
   <main id="top">
 
     <!-- ================= HERO ================= -->
-    <section class="hero" data-theme="dark">
+    <section class="hero" data-theme="dark" data-scenes="Schizzo|Colori|Tavoletta|Tastiera|Codice|Scrivania">
       <!-- Logo grande "liquido": passa il mouse sopra per muovere l'acqua.
            ✏️ Le parole e le composizioni si cambiano in script.js (LIQUID_LAYOUTS) -->
       <canvas id="liquid" aria-hidden="true"></canvas>
+      <!-- scritte da videocamera anni '90 sopra il video (il video è dentro l'acqua, liquid.js) -->
+      <div class="vhs" aria-hidden="true">
+        <span class="vhs__play">Play <i>▶</i></span>
+        <span class="vhs__scene" data-vhs-scene></span>
+        <span class="vhs__sp">SP <b>Il nostro processo</b></span>
+        <span class="vhs__tc" data-vhs-tc>00:00:00</span>
+      </div>
       <div class="hero__bottom">
       <h1 class="hero__title" id="hero-title">
         SOURCE LAB progetta e sviluppa siti web su misura che fanno crescere il tuo business.
@@ -445,7 +452,7 @@
   <!-- Scroll fluido (libreria Lenis) -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
   <script src="script.js?v=28"></script>
-  <script src="liquid.js?v=4"></script>
+  <script src="liquid.js?v=5"></script>
   <script src="motion.js?v=9"></script>
   <script src="scroll-hint.js?v=3"></script>
   <script src="transition.js?v=1"></script>
