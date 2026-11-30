@@ -365,19 +365,42 @@ addEventListener("keydown", (e) => {
 addEventListener("resize", sizeScreens);
 
 /* ============================================================
-   PACCHETTI: righe che si aprono (col mouse o col tocco)
+   PACCHETTI + CONTATTI: scegli un pacchetto a sinistra,
+   la "richiesta" a destra si aggiorna da sola
    ============================================================ */
-document.querySelectorAll(".pack__row").forEach((row) => row.addEventListener("click", () => {
-  const pack = row.parentElement;
-  const open = !pack.classList.contains("is-open");
-  document.querySelectorAll(".pack").forEach((p) => p.classList.remove("is-open"));
-  pack.classList.toggle("is-open", open);
-}));
-// "Scegli questo" preseleziona il pacchetto nel modulo contatti
-document.querySelectorAll("[data-choose]").forEach((a) => a.addEventListener("click", () => {
-  const radio = document.querySelector(`.choices input[value="${a.dataset.choose}"]`);
-  if (radio) radio.checked = true;
-}));
+const goForm = document.getElementById("contact-form");
+if (goForm && goForm.classList.contains("go-grid")) {
+  const tPack = goForm.querySelector("[data-t-pack]");
+  const tTime = goForm.querySelector("[data-t-time]");
+  const tWho = goForm.querySelector("[data-t-who]");
+  const weeks = [...goForm.querySelectorAll(".go-weeks i")];
+  const weeksBox = goForm.querySelector(".go-weeks");
+  // numero della richiesta: anno + giorno dell'anno (cambia ogni giorno)
+  const now = new Date(), day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+  goForm.querySelector("[data-t-no]").textContent = `SL—${String(now.getFullYear()).slice(2)}/${String(day).padStart(3, "0")}`;
+  const sync = (animate) => {
+    const opt = goForm.querySelector(".go-opt input:checked")?.closest(".go-opt");
+    if (!opt) return;
+    const w = Number(opt.dataset.weeks);
+    const name = opt.querySelector(".go-name").textContent;
+    if (animate && !reduceMotion) {
+      tPack.classList.remove("is-swap"); void tPack.offsetWidth; tPack.classList.add("is-swap");
+    }
+    tPack.textContent = name;
+    tTime.textContent = opt.dataset.time;
+    // quadratini: uno per settimana; manutenzione = un quadratino che gira, "non lo so" = vuoti
+    weeksBox.classList.toggle("is-loop", w === 0);
+    weeks.forEach((q, i) => {
+      q.classList.toggle("on", w > 0 && i < w);
+      q.style.transitionDelay = `${i * 40}ms`;
+    });
+  };
+  goForm.querySelectorAll('input[name="servizio"]').forEach((r) => r.addEventListener("change", () => sync(true)));
+  goForm.querySelector('input[name="nome"]').addEventListener("input", (e) => {
+    tWho.textContent = e.target.value.trim() || tWho.dataset.empty;
+  });
+  sync(false);
+}
 
 /* ============================================================
    REVEAL ALLO SCROLL

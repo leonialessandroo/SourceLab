@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;800;900&family=Geist+Mono:wght@300;400&family=Fraunces:opsz,wght@9..144,300..700&family=Work+Sans:wght@300..600&family=Libre+Caslon+Display&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400&family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css?v=10" />
   <link rel="stylesheet" href="../concepts.css?v=10" />
-  <link rel="stylesheet" href="../editorial.css?v=21" />
+  <link rel="stylesheet" href="../editorial.css?v=22" />
   <link rel="stylesheet" href="../motion.css?v=12" />
   <!-- dati strutturati: chi siamo, servizi, contatti (li leggono Google e gli assistenti AI) -->
   <script type="application/ld+json">
@@ -195,65 +195,60 @@
     </section>
 
     <!-- ============================================================
-         PACCHETTI — lista editoriale che si apre al passaggio del mouse
-         ✏️ Modifica qui nomi e caratteristiche (i prezzi si danno su preventivo)
+         PACCHETTI + CONTATTI in un'unica sezione
+         A sinistra i pacchetti (sono le scelte del modulo), a destra la "richiesta"
+         che si compone da sola: tempi, pagamento, modifiche, poi nome ed email.
+         ✏️ Modifica qui pacchetti, tempi (data-weeks = settimane) e testi
          ============================================================ -->
-    <section class="ed ed-packs" id="prezzi" data-theme="light">
-      <div class="ed-head">
-        <div><p class="ed-label">Packages</p><h2>Ways to <em>get started</em>.</h2></div>
-        <a href="#contatti" class="ed-btn">Ask for a quote</a>
+    <section class="ed go" id="prezzi" data-theme="light">
+      <div class="go-head">
+        <p class="go-k">[ Packages &amp; contact ]</p>
+        <h2 class="go-title">Where do we <em>start?</em></h2>
+        <p class="go-sub">Pick a starting point and your request builds itself. We set the price together, tailored to the project.</p>
       </div>
-      <ul class="packs">
-        <li class="pack reveal">
-          <button class="pack__row"><span class="pack__name">Landing Page</span><span class="pack__line">One page, one goal.</span><span class="pack__price">On quote</span><i>+</i></button>
-          <div class="pack__more"><div><ul><li>1 custom page</li><li>Contact form</li><li>Live in about 2 weeks</li></ul><a href="#contatti" data-choose="Landing Page">Ask for a quote →</a></div></div>
-        </li>
-        <li class="pack reveal">
-          <button class="pack__row"><span class="pack__name">Business Website</span><span class="pack__line">Present your business, properly.</span><span class="pack__price">On quote</span><i>+</i></button>
-          <div class="pack__more"><div><ul><li>Up to 6 pages</li><li>A blog you can manage</li><li>Live in about 4 weeks</li></ul><a href="#contatti" data-choose="Business Website">Ask for a quote →</a></div></div>
-        </li>
-        <li class="pack reveal">
-          <button class="pack__row"><span class="pack__name">E-commerce</span><span class="pack__line">Sell online, from day one.</span><span class="pack__price">On quote</span><i>+</i></button>
-          <div class="pack__more"><div><ul><li>Catalogue and payments</li><li>Orders and shipping</li><li>Live in about 6 weeks</li></ul><a href="#contatti" data-choose="E-commerce">Ask for a quote →</a></div></div>
-        </li>
-        <li class="pack reveal">
-          <button class="pack__row"><span class="pack__name">Maintenance</span><span class="pack__line">Hosting, updates, support.</span><span class="pack__price">On quote</span><i>+</i></button>
-          <div class="pack__more"><div><ul><li>Hosting and domain</li><li>Backups and security</li><li>Direct support</li></ul><a href="#contatti" data-choose="Not sure yet">Ask for a quote →</a></div></div>
-        </li>
-      </ul>
-      <p class="ed-note ed-note--quote">Every project is different. <a href="#contatti">Write to us for a first quote →</a></p>
-    </section>
-
-    <!-- ============================================================
-         CONTATTI
-         ============================================================ -->
-    <section class="ed ed-contact" id="contatti" data-theme="light">
-      <div class="contact__grid">
-        <div class="contact__left">
-          <p class="ed-label">Contact</p>
-          <h2 class="contact__title">Got a project?<br /><em>Let's talk.</em></h2>
-          <a class="contact__mail" href="mailto:studio@sourcelab.it">studio@sourcelab.it</a>
-          <div class="faq">
-            <details><summary>How long does it take?<span>+</span></summary><p>From 2 to 6 weeks, depending on the package.</p></details>
-            <details><summary>Can I edit it myself?<span>+</span></summary><p>Yes, with a simple panel. We'll show you how to use it.</p></details>
-            <details><summary>How does payment work?<span>+</span></summary><p>50% at the start and 50% at launch.</p></details>
+      <form class="go-grid" id="contact-form" toolname="request_quote" tooldescription="Ask Source Lab for a quote or a free call: package, name, email and an optional short description.">
+        <fieldset class="go-list">
+          <legend class="go-step"><b>01</b>What you need</legend>
+          <label class="go-opt" data-weeks="2" data-time="About 2 weeks">
+            <input type="radio" name="servizio" value="Landing Page" />
+            <span class="go-row"><span class="go-i">01</span><span class="go-name">Landing Page</span><span class="go-line">One page, one goal.</span></span>
+            <span class="go-more"><span class="go-feat"><span>1 custom page</span><span>Contact form</span><span>Copy and basic SEO</span></span></span>
+          </label>
+          <label class="go-opt" data-weeks="4" data-time="About 4 weeks">
+            <input type="radio" name="servizio" value="Business Website" checked />
+            <span class="go-row"><span class="go-i">02</span><span class="go-name">Business Website</span><span class="go-line">Present your business, properly.</span></span>
+            <span class="go-more"><span class="go-feat"><span>Up to 6 pages</span><span>A blog you can manage</span><span>SEO and speed</span></span></span>
+          </label>
+          <label class="go-opt" data-weeks="6" data-time="About 6 weeks">
+            <input type="radio" name="servizio" value="E-commerce" />
+            <span class="go-row"><span class="go-i">03</span><span class="go-name">E-commerce</span><span class="go-line">Sell online, from day one.</span></span>
+            <span class="go-more"><span class="go-feat"><span>Catalogue and payments</span><span>Orders and shipping</span><span>One panel to run it all</span></span></span>
+          </label>
+          <label class="go-opt" data-weeks="0" data-time="Monthly, no end date">
+            <input type="radio" name="servizio" value="Maintenance" />
+            <span class="go-row"><span class="go-i">04</span><span class="go-name">Maintenance</span><span class="go-line">Hosting, updates, support.</span></span>
+            <span class="go-more"><span class="go-feat"><span>Hosting and domain</span><span>Backups and security</span><span>Direct support</span></span></span>
+          </label>
+          <label class="go-opt go-opt--small" data-weeks="-1" data-time="We'll talk it through on a call">
+            <input type="radio" name="servizio" value="Not sure yet" />
+            <span class="go-row"><span class="go-i">?</span><span class="go-name">Not sure yet</span><span class="go-line">We'll figure it out on a call</span></span>
+          </label>
+        </fieldset>
+        <aside class="go-ticket" id="contatti">
+          <div class="go-t-head"><span>Request <b data-t-no>SL—26</b></span><span>For: <b data-t-who data-empty="you">you</b></span></div>
+          <p class="go-t-pack" data-t-pack aria-live="polite">Business Website</p>
+          <dl class="go-t-rows"><div><dt>Timeline</dt><dd><span class="go-weeks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span data-t-time>About 4 weeks</span></dd></div><div><dt>Payment</dt><dd>50% at the start, 50% at launch</dd></div><div><dt>Edits</dt><dd>On your own, from the panel</dd></div><div><dt>Contact</dt><dd>One person, always the same</dd></div></dl>
+          <p class="go-step"><b>02</b>About you</p>
+          <div class="go-fields">
+            <label>Name<input type="text" name="nome" required placeholder="Jane Smith" autocomplete="name" /></label>
+            <label>Email<input type="email" name="email" required placeholder="jane@company.com" autocomplete="email" /></label>
+            <label class="go-wide">A few words about the project<textarea name="messaggio" rows="2" placeholder="Optional"></textarea></label>
           </div>
-        </div>
-        <form class="form" id="contact-form" toolname="request_quote" tooldescription="Ask Source Lab for a quote or a free call: project type, name, email and an optional short description.">
-          <fieldset class="choices">
-            <legend>What do you need?</legend>
-            <label><input type="radio" name="servizio" value="Landing Page" /><span>Landing Page</span></label>
-            <label><input type="radio" name="servizio" value="Business Website" checked /><span>Business Website</span></label>
-            <label><input type="radio" name="servizio" value="E-commerce" /><span>E-commerce</span></label>
-            <label><input type="radio" name="servizio" value="Not sure yet" /><span>Not sure yet</span></label>
-          </fieldset>
-          <label>Name<input type="text" name="nome" required placeholder="Jane Smith" /></label>
-          <label>Email<input type="email" name="email" required placeholder="jane@company.com" /></label>
-          <label>A few words about the project<textarea name="messaggio" rows="3" placeholder="Optional"></textarea></label>
-          <button type="submit" class="ed-btn ed-btn--big">Book a free call</button>
+          <button type="submit" class="go-send"><span>Book a free call</span><i aria-hidden="true">→</i></button>
           <p class="form__status" id="form-status" role="status"></p>
-        </form>
-      </div>
+          <div class="go-t-foot"><span>We reply within one working day.</span><a href="mailto:studio@sourcelab.it">studio@sourcelab.it</a><a href="tel:+393519116103">+39 351 911 6103</a></div>
+        </aside>
+      </form>
     </section>
   </main>
 
@@ -448,7 +443,7 @@
 
   <!-- Scroll fluido (libreria Lenis) -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script src="../script.js?v=27"></script>
+  <script src="../script.js?v=28"></script>
   <script src="../liquid.js?v=4"></script>
   <script src="../motion.js?v=9"></script>
   <script src="../scroll-hint.js?v=3"></script>
