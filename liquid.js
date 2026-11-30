@@ -28,14 +28,6 @@ const WAVE_STRENGTH = 1.0;   // altezza delle onde
 const WAVE_DAMPING = 0.986;  // quanto durano le onde (più vicino a 1 = più a lungo)
 const SHINE = 1.0;           // intensità dei riflessi di luce
 
-// ✏️ VIDEO SOTTO L'ACQUA: le clip si alternano come una cassetta (effetto videocamera anni '90).
-//    I nomi delle scene si leggono in alto a sinistra (data-scenes nella hero).
-const VIDEO_CLIPS = ["processo-1.mp4", "processo-2.mp4", "processo-3.mp4", "processo-4.mp4", "processo-5.mp4", "processo-6.mp4"];
-const CLIP_MS = 3400;        // quanto dura ogni scena
-const SHOW_WORDMARK = false; // ✏️ true = torna la scritta SOURCE LAB viola sopra il video
-const VIDEO_DIM = 0.72;      // luminosità del video (più basso = più scuro, la scritta risalta di più)
-const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.currentScript.src : location.href).href;
-
 (function () {
   const canvas = document.getElementById("liquid");
   if (!canvas) return;
@@ -151,7 +143,6 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
         o = vec4(h, c.r, 0., 1.); }`),
     render: F(`uniform sampler2D uA, uB, uDisp, uWave; uniform vec2 waveTexel, res;
       uniform float uMix, uTime, shine; uniform vec3 uColor, uAccent, uBg;
-      uniform sampler2D uVid; uniform vec2 uFit; uniform float uVidOn, uGlitch, uDim, uWord;
       float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
         return mix(mix(hsh(i), hsh(i+vec2(1,0)), f.x), mix(hsh(i+vec2(0,1)), hsh(i+vec2(1,1)), f.x), f.y); }
@@ -159,27 +150,7 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
         float n = vn(uv * vec2(3., 2.) + uTime * 0.15) * 0.75 + vn(uv * 14. - uTime * 0.4) * 0.25;
         float e = uMix * 1.3 - 0.15; return smoothstep(e - 0.06, e + 0.06, n);
       }
-      // il video come lo registrerebbe una videocamera anni '90:
-      // righe che tremano, colori sfasati, grana, righe orizzontali e strappi quando cambia scena
-      vec3 vhs(vec2 uv){
-        float row = floor(uv.y * res.y / 3.);
-        float wob = (hsh(vec2(row, floor(uTime * 24.))) - .5) * .0016 + sin(uv.y * 38. + uTime * 2.6) * .0009;
-        float band = step(.78, hsh(vec2(floor(uv.y * 22.), floor(uTime * 28.)))) * uGlitch;
-        wob += band * (hsh(vec2(floor(uv.y * 22.), uTime)) - .5) * .14;
-        vec2 v = (uv - .5) * uFit + .5; v.x += wob; v = clamp(v, .001, .999);
-        float ca = .0028 + uGlitch * .014;
-        vec3 c = vec3(texture(uVid, v + vec2(ca, 0.)).r, texture(uVid, v).g, texture(uVid, v - vec2(ca, 0.)).b);
-        float l = dot(c, vec3(.299, .587, .114));
-        c = mix(vec3(l), c, .7) * vec3(1.02, .98, 1.04);       // colori un po' slavati
-        c = c * .88 + .035;                                     // neri "alzati" come sul nastro
-        c *= .84 + .16 * sin(gl_FragCoord.y * 1.5708);          // righe orizzontali
-        c += (hsh(gl_FragCoord.xy * .5 + fract(uTime) * 91.) - .5) * (.08 + uGlitch * .3);
-        c += band * .18;
-        vec2 q = uv - .5; c *= 1. - dot(q, q) * 1.1;            // angoli più scuri
-        c *= mix(.55, 1., smoothstep(0., .5, uv.y));            // in basso più scuro: lì c'è il testo
-        return c * uDim;
-      }
-      float shape(vec2 uv, float m){ uv = clamp(uv, 0., 1.); return mix(texture(uB, uv).a, texture(uA, uv).a, m) * uWord; }
+      float shape(vec2 uv, float m){ uv = clamp(uv, 0., 1.); return mix(texture(uB, uv).a, texture(uA, uv).a, m); }
       void main(){
         vec2 uv = vUv;
         // pendenza della superficie dell'acqua
@@ -202,12 +173,10 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
         float aG = shape(base + refr, m);
         float aB = shape(base + refr * 1.12, m);
         float a = aG;
-        // sotto le lettere: il video, deformato anch'esso dall'acqua
-        vec3 bg = mix(uBg, vhs(uv - disp * .6 + idle + refr * .7), uVidOn);
 
         vec3 letters = vec3(uColor.r * aR, uColor.g * aG, uColor.b * aB) / max(uColor, vec3(0.001)) * uColor;
-        vec3 col = mix(bg, uColor, a);
-        col = mix(col, letters + bg * (1. - a), 0.6);
+        vec3 col = mix(uBg, uColor, a);
+        col = mix(col, letters + uBg * (1. - a), 0.6);
 
         // luce: le lettere sono più chiare dove l'acqua si alza verso la luce
         vec3 L = normalize(vec3(-0.45, 0.55, 1.));
@@ -260,7 +229,7 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
     return { get read() { return a; }, get write() { return b; }, swap() { [a, b] = [b, a]; }, kill() { [a, b].forEach((x) => { gl.deleteTexture(x.tex); gl.deleteFramebuffer(x.fb); }); } }; };
   const one = (t) => ({ kill() { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fb); }, ...t });
 
-  const texA = gl.createTexture(), texB = gl.createTexture(), texV = gl.createTexture();
+  const texA = gl.createTexture(), texB = gl.createTexture();
   const upload = (tex, source) => {
     gl.bindTexture(gl.TEXTURE_2D, tex); texParams();
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -281,46 +250,6 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
     if (target) { gl.bindFramebuffer(gl.FRAMEBUFFER, target.fb); gl.viewport(0, 0, target.w, target.h); }
     else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-  };
-
-  /* ---------- Video: due lettori che si danno il cambio (uno suona, l'altro prepara la scena dopo) ---------- */
-  const scenesEl = document.querySelector("[data-vhs-scene]");
-  const sceneNames = (hero.dataset.scenes || "").split("|");
-  const vids = reduce ? [] : [0, 1].map(() => {
-    const v = document.createElement("video");
-    v.muted = true; v.playsInline = true; v.preload = "auto"; v.loop = true; v.crossOrigin = "anonymous";
-    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
-    return v;
-  });
-  let vCur = 0, clip = 0, clipStart = 0, glitchStart = -1e4, vidReady = false, vidAR = 16 / 9;
-  const loadClip = (v, i) => { v.src = VIDEO_BASE + VIDEO_CLIPS[i % VIDEO_CLIPS.length]; v.load(); };
-  // timecode della cassetta: conta i secondi da quando il video è partito
-  const tcEl = document.querySelector("[data-vhs-tc]");
-  let tcStart = 0, tcLast = -1;
-  const tick = (now) => {
-    if (!tcEl || !tcStart) return;
-    const s = Math.floor((now - tcStart) / 1000);
-    if (s === tcLast) return; tcLast = s;
-    tcEl.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, "0")).join(":");
-  };
-  const showScene = () => {
-    if (scenesEl) scenesEl.textContent = `${String(clip % VIDEO_CLIPS.length + 1).padStart(2, "0")} ${sceneNames[clip % VIDEO_CLIPS.length] || ""}`;
-  };
-  if (vids.length) {
-    loadClip(vids[0], 0); loadClip(vids[1], 1);
-    vids[0].addEventListener("playing", () => { vidReady = true; hero.classList.add("has-video"); }, { once: true });
-    vids[0].play().catch(() => {});
-    showScene();
-  }
-  const nextClip = (now) => {
-    const nxt = vids[1 - vCur];
-    if (nxt.readyState < 3) return;                  // la scena dopo non è pronta: aspetto ancora un po'
-    vids[vCur].pause();
-    vCur = 1 - vCur; clip++;
-    nxt.currentTime = Math.min(1, (nxt.duration || 4) * 0.15); nxt.play().catch(() => {});
-    loadClip(vids[1 - vCur], clip + 1);
-    clipStart = now; glitchStart = now;
-    showScene();
   };
 
   let W = 0, H = 0, layoutCanvases = [];
@@ -389,10 +318,7 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
 
   /* ---------- Loop ---------- */
   let visible = true;
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (vids.length && vidReady) visible ? vids[vCur].play().catch(() => {}) : vids[vCur].pause();
-  }).observe(hero);
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero);
   let prev = performance.now(), nextDrop = 0;
 
   function frame(now) {
@@ -421,22 +347,12 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
         nextDrop = now + 1600 + Math.random() * 2200;
       }
       step(dt);
-      if (vids.length && vidReady) {
-        if (!clipStart) { clipStart = now; tcStart = now; }
-        tick(now);
-        if (now - clipStart > CLIP_MS) nextClip(now);
-        const v = vids[vCur];
-        if (v.readyState >= 2) { upload(texV, v); vidAR = (v.videoWidth / v.videoHeight) || vidAR; }
-      }
     }
 
     run(P.render, null, {
       uA: texA, uB: texB, uDisp: disp.read, uWave: wave.read, waveTexel: wave.read.texel, res: [W, H],
       uMix: m * m * (3 - 2 * m), uTime: now / 1000, shine: SHINE,
       uColor: PRIMARY, uAccent: ACCENT, uBg: BG, texel: [1 / W, 1 / H],
-      uVid: texV, uVidOn: vidReady ? 1 : 0, uDim: VIDEO_DIM, uWord: SHOW_WORDMARK || !vids.length ? 1 : 0,
-      uGlitch: Math.max(0, 1 - (now - glitchStart) / 420),
-      uFit: W / H > vidAR ? [1, (vidAR * H) / W] : [(W / H) / vidAR, 1],
     });
   }
 
