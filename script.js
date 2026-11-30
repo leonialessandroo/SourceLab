@@ -278,15 +278,57 @@ const closeConcept = () => {
   document.body.style.overflow = "";
   lenis?.start();
 };
-// lo showreel apre il concept che sta mostrando (l'ultimo fotogramma porta ai contatti)
-const reelBox = document.querySelector(".reelshow");
-const openFromReel = () => {
-  const f = document.querySelector(".reelshow figure.is-on");
-  if (f && f.dataset.concept) openConcept(Number(f.dataset.concept));
-  else document.querySelector('a[href="#contatti"]').click();
-};
-reelBox.addEventListener("click", openFromReel);
-reelBox.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), openFromReel()));
+/* Griglia dei concept: clic (o Invio) apre il caso studio.
+   Col mouse, sopra la foto compare l'anteprima del sito che scorre piano:
+   - brace e NORDA: il sito demo vero, caricato solo al primo passaggio
+   - Ferri: la stessa pagina disegnata nel caso studio */
+const csCards = [...document.querySelectorAll(".cs-card")];
+csCards.forEach((card) => {
+  const open = () => openConcept(Number(card.dataset.concept));
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open()));
+});
+if (canHover) csCards.forEach((card) => {
+  const scr = card.querySelector(".cs-screen");
+  let f = null, raf = 0, t0 = 0;
+  const fit = () => {
+    if (!f) return;
+    const k = scr.clientWidth / 1440;
+    f.style.height = `${Math.ceil(scr.clientHeight / k)}px`;
+    f.style.transform = `scale(${k})`;
+  };
+  const build = () => {
+    if (scr.firstChild) return;
+    if (card.dataset.prev) {
+      f = document.createElement("iframe");
+      f.className = "cs-live"; f.tabIndex = -1; f.title = ""; f.setAttribute("aria-hidden", "true");
+      f.src = card.dataset.prev;
+      scr.append(f); fit();
+    } else {
+      const page = cmodal.querySelector(`.slide[data-slide="${card.dataset.concept}"] .browser__screen .page`);
+      if (page) scr.append(page.cloneNode(true));
+    }
+    scr.style.setProperty("--h", `${scr.clientHeight}px`);
+  };
+  // scorrimento lento della pagina demo finché il mouse resta sulla scheda
+  const roll = (now) => {
+    const w = f?.contentWindow;
+    if (w && w.document?.body) {
+      const y = Math.max(0, (now - t0 - 700) / 1000) * 110;   // ✏️ velocità: 110px al secondo, dopo una pausa
+      w.scrollTo({ top: y % Math.max(1, w.document.documentElement.scrollHeight - w.innerHeight), behavior: "instant" });
+    }
+    raf = requestAnimationFrame(roll);
+  };
+  card.addEventListener("pointerenter", () => {
+    build();
+    if (f && !reduceMotion) { t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(roll); }
+  });
+  card.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(raf);
+    setTimeout(() => { if (!card.matches(":hover")) f?.contentWindow?.scrollTo({ top: 0, behavior: "instant" }); }, 500);
+  });
+  addEventListener("resize", () => { fit(); scr.style.setProperty("--h", `${scr.clientHeight}px`); });
+});
 cmodal.querySelector(".cmodal__close").addEventListener("click", closeConcept);
 cmodal.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => showConcept(currentConcept + Number(b.dataset.step))));
 addEventListener("keydown", (e) => {
@@ -346,35 +388,12 @@ const liquid = document.getElementById("liquid");
 // ✏️ cambio colore: ogni sezione ha data-theme="light" o "dark";
 //    quella al centro dello schermo decide il colore di tutta la pagina
 const themed = [...document.querySelectorAll("[data-theme]")];
-const reel = document.getElementById("reel");
-// showreel: i concept si alternano da soli ogni 2,8 secondi
-const reelFrames = [...document.querySelectorAll(".reelshow figure")];
-let reelI = 0;
-const swapReel = () => {
-  reelFrames[reelI].classList.remove("is-on");
-  reelI = (reelI + 1) % reelFrames.length;
-  reelFrames[reelI].classList.add("is-on");
-  const c = reelFrames[reelI].dataset.concept;
-  document.getElementById("reel-tag").textContent = c ? `Concept · ${NAMES[c]}` : "Source Lab";
-  document.getElementById("reel-play").textContent = c ? (EN ? "[ Open the concept ]" : "[ Apri il concept ]") : (EN ? "[ Let's talk ]" : "[ Parliamone ]");
-  document.querySelectorAll(".reelshow__dots i").forEach((d, k) => d.classList.toggle("is-on", k === reelI));
-};
-// motion.js, se presente, fa il cambio "a quadrati" (window.reelTransition)
-if (reelFrames.length && !reduceMotion) setInterval(() => {
-  if (window.reelTransition) window.reelTransition(swapReel); else swapReel();
-}, 3600);
 const onScroll = () => {
   const y = scrollY;
   header.classList.toggle("is-scrolled", y > 40);
   const mid = innerHeight * 0.5;
   const current = themed.find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
   if (current) document.documentElement.classList.toggle("theme-light", current.dataset.theme === "light");
-  // il riquadro dei lavori cresce mentre entra nello schermo
-  if (reel && !reduceMotion) {
-    const r = reel.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.8)));
-    reel.style.setProperty("--p", p.toFixed(3));
-  }
   const max = document.documentElement.scrollHeight - innerHeight;
   progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
   // leggera parallasse: il logo liquido scende più lento del testo

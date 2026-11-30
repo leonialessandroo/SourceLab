@@ -131,88 +131,6 @@
     });
   }
 
-  /* ---------- 5. SHOWREEL (seconda sezione) ----------
-     - entra coperto da quadrati viola che si sciolgono mentre il riquadro cresce
-     - ogni cambio di concept avviene "a quadrati": coprono, cambia, scoprono
-     - il bottone "[ Apri il concept ]" segue il cursore
-     - etichetta del concept che si decodifica a ogni cambio */
-  const reelBox = document.querySelector(".reelshow");
-  const reelWrap = document.getElementById("reel");
-  const rCanvas = document.getElementById("reel-tiles");
-  const rctx = rCanvas && !RM ? rCanvas.getContext("2d") : null;
-  const reelTag = document.getElementById("reel-tag");
-  const reelPlay = document.getElementById("reel-play");
-  const ACCENT = "#c6ff3d";                                 // ✏️ lime dei quadrati
-  let rGrid = [], rSize = 0, reelSwitch = null, reelVisible = false;
-  const buildReel = () => {
-    if (!rctx) return;
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    rCanvas.width = Math.round(rCanvas.clientWidth * dpr); rCanvas.height = Math.round(rCanvas.clientHeight * dpr);
-    const cols = innerWidth < 700 ? 9 : 18;                 // ✏️ quanti quadrati in larghezza nello showreel
-    rSize = rCanvas.width / cols;
-    const rws = Math.ceil(rCanvas.height / rSize);
-    rGrid = [];
-    for (let y = 0; y < rws; y++) for (let x = 0; x < cols; x++) {
-      const r = Math.random();
-      // quasi tutti viola, qualche quadrato lime e qualcuno scuro per dare ritmo
-      rGrid.push({ x, y, a: Math.random(), b: Math.random(), color: r < 0.06 ? ACCENT : r < 0.16 ? "#0d0b09" : TILE_COLOR });
-    }
-  };
-  if (rctx) {
-    reelBox.classList.add("has-tiles");
-    buildReel();
-    addEventListener("resize", buildReel);
-    new IntersectionObserver(([e]) => { reelVisible = e.isIntersecting; }, { rootMargin: "60px" }).observe(reelBox);
-    window.reelTransition = (swap) => {
-      if (!reelVisible || reelSwitch) { swap(); return; }
-      reelSwitch = { t0: performance.now(), swap, done: false };
-    };
-  }
-  const rescramble = (el) => { delete el.dataset.text; scramble(el); };
-  const drawReel = (now) => {
-    if (!rctx || !reelVisible) return;
-    const pr = parseFloat(reelWrap.style.getPropertyValue("--p")) || 0;
-    const enter = 1 - clamp((pr - 0.12) / 0.6);              // 1 = coperto, 0 = scoperto
-    let cov = 0, second = false;
-    if (reelSwitch) {
-      const u = (now - reelSwitch.t0) / 1000;               // ✏️ durata del cambio: 1 secondo
-      if (u >= 0.5 && !reelSwitch.done) {
-        reelSwitch.swap(); reelSwitch.done = true;
-        rescramble(reelTag); rescramble(reelPlay);
-      }
-      second = u >= 0.5;
-      cov = second ? 1 - (u - 0.5) / 0.5 : u / 0.5;
-      if (u >= 1) reelSwitch = null;
-    }
-    rctx.clearRect(0, 0, rCanvas.width, rCanvas.height);
-    rGrid.forEach((g) => {
-      const ke = clamp((enter - g.a * 0.8) * 5);
-      const ks = reelSwitch ? clamp((cov - (second ? g.b : g.a) * 0.8) * 5) : 0;
-      const k = Math.max(ke, ks);
-      if (k <= 0) return;
-      const sz = rSize * (k < 1 ? 0.3 + 0.7 * k : 1);
-      const off = (rSize - sz) / 2;
-      rctx.fillStyle = g.color;
-      rctx.fillRect(Math.floor(g.x * rSize + off), Math.floor(g.y * rSize + off), Math.ceil(sz) + 1, Math.ceil(sz) + 1);
-    });
-  };
-  // bottone che segue il cursore (solo con il mouse)
-  const cursor = { x: 0, y: 0, tx: 0, ty: 0, on: false };
-  if (reelBox && matchMedia("(hover: hover)").matches && !RM) {
-    reelBox.addEventListener("pointermove", (e) => {
-      const r = reelBox.getBoundingClientRect(), k = r.width / reelBox.offsetWidth;
-      cursor.tx = (e.clientX - r.left) / k; cursor.ty = (e.clientY - r.top) / k;
-      if (!cursor.on) { cursor.x = cursor.tx; cursor.y = cursor.ty; cursor.on = true; reelBox.classList.add("is-follow"); }
-    });
-    reelBox.addEventListener("pointerleave", () => { cursor.on = false; reelBox.classList.remove("is-follow"); });
-  }
-  const moveCursor = () => {
-    if (!cursor.on) return;
-    cursor.x += (cursor.tx - cursor.x) * 0.18; cursor.y += (cursor.ty - cursor.y) * 0.18;
-    reelBox.style.setProperty("--cx", cursor.x.toFixed(1) + "px");
-    reelBox.style.setProperty("--cy", cursor.y.toFixed(1) + "px");
-  };
-
   /* ---------- 4. FASCIA CINETICA ---------- */
   const rows = [...document.querySelectorAll(".mg-band__row")];
   let lastY = scrollY, vel = 0, drift = 0;
@@ -245,8 +163,6 @@
     updateManifesto();
     updateServices();
     updateBand(dt);
-    drawReel(now);
-    moveCursor();
     renderGL(now, vel);
     requestAnimationFrame(loop);
   };

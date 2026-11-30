@@ -15,8 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;800;900&family=Geist+Mono:wght@300;400&family=Fraunces:opsz,wght@9..144,300..700&family=Work+Sans:wght@300..600&family=Libre+Caslon+Display&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400&family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css?v=10" />
   <link rel="stylesheet" href="../concepts.css?v=8" />
-  <link rel="stylesheet" href="../editorial.css?v=17" />
-  <link rel="stylesheet" href="../motion.css?v=11" />
+  <link rel="stylesheet" href="../editorial.css?v=18" />
+  <link rel="stylesheet" href="../motion.css?v=12" />
   <!-- dati strutturati: chi siamo, servizi, contatti (li leggono Google e gli assistenti AI) -->
   <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://sourcelab.it/#org","name":"Source Lab","alternateName":"SOURCE LAB","url":"https://sourcelab.it/","description":"Digital studio in Verona, Italy, that designs and builds custom websites, online stores and landing pages.","email":"studio@sourcelab.it","telephone":"+39 351 911 6103","address":{"@type":"PostalAddress","addressLocality":"Verona","addressRegion":"VR","addressCountry":"IT"},"areaServed":[{"@type":"Country","name":"Italy"}],"availableLanguage":["it","en"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"studio@sourcelab.it","telephone":"+39 351 911 6103","availableLanguage":["it","en"]},"founder":[{"@type":"Person","name":"Alessandro Leoni"},{"@type":"Person","name":"Ruben Montresor"},{"@type":"Person","name":"Lorenzo Brutto"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Packages","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing Page","description":"One custom page with a contact form, live in about 2 weeks.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business Website","description":"Up to 6 pages with a blog you can manage, live in about 4 weeks.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"E-commerce","description":"Catalogue, payments, orders and shipping, live in about 6 weeks.","provider":{"@id":"https://sourcelab.it/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Maintenance","description":"Hosting and domain, backups and security, direct support.","provider":{"@id":"https://sourcelab.it/#org"}}}]}},{"@type":"WebSite","@id":"https://sourcelab.it/#site","url":"https://sourcelab.it/","name":"Source Lab","inLanguage":["it","en"],"publisher":{"@id":"https://sourcelab.it/#org"}},{"@type":"WebPage","url":"https://sourcelab.it/en/","name":"SOURCE LAB — Custom-built websites","inLanguage":"en","isPartOf":{"@id":"https://sourcelab.it/#site"},"about":{"@id":"https://sourcelab.it/#org"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"From 2 to 6 weeks, depending on the package."}},{"@type":"Question","name":"Can I edit it myself?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a simple panel. We'll show you how to use it."}},{"@type":"Question","name":"How does payment work?","acceptedAnswer":{"@type":"Answer","text":"50% at the start and 50% at launch."}}]}]}
@@ -93,20 +93,45 @@
       <p class="ed-label reveal">Web design &amp; development studio</p>
       <h2 class="ed-statement">Custom websites for those who want to <em>stand out</em>.</h2>
       <ul class="ed-tags reveal"><li>Design</li><li>Development</li><li>E-commerce</li><li>SEO</li><li>Maintenance</li></ul>
-      <!-- Riquadro "showreel": cresce mentre scorri e mostra a rotazione i nostri concept -->
-      <div class="ed-reel" id="reel">
-        <div class="ed-reel__inner reelshow" role="button" tabindex="0" aria-label="Open the concept">
-          <figure class="is-on" data-concept="0" style="--img:url('https://images.unsplash.com/photo-1689781307118-030db9290d38?auto=format&fit=crop&w=1600&q=75')"><b class="shelf__logo shelf__logo--brace">brace</b></figure>
-          <figure class="is-bw" data-concept="1" style="--img:url('https://images.unsplash.com/photo-1761381520581-e2ac300b829d?auto=format&fit=crop&w=1600&q=75')"><b class="shelf__logo shelf__logo--ferri">Ferri &amp; Associati</b></figure>
-          <figure data-concept="2" style="--img:url('https://images.unsplash.com/photo-1571513800374-df1bbe650e56?auto=format&fit=crop&w=1600&q=75')"><b class="shelf__logo shelf__logo--norda">NORDA</b></figure>
-          <figure class="reelshow__end"><b>The next one<br /><em>could be yours.</em></b></figure>
-          <!-- quadrati che coprono e scoprono le immagini (motion.js) -->
-          <canvas class="reel-tiles" id="reel-tiles" aria-hidden="true"></canvas>
-          <span class="reelshow__tag" id="reel-tag">Concept · Brace — Restaurant</span>
-          <span class="reelshow__play" id="reel-play">[ Open the concept ]</span>
-          <span class="reelshow__dots"><i class="is-on"></i><i></i><i></i><i></i></span>
+      <!-- ================= CONCEPT: griglia di casi studio =================
+           Foto verticali; passandoci sopra col mouse compare l'anteprima del sito che scorre.
+           Sotto: nome, tipo di cliente e servizi (quelli non inclusi sono più chiari).
+           Clic = apre il caso studio completo. ✏️ Modifica qui foto, testi e servizi. -->
+      <div class="cs" id="concept-grid">
+        <div class="cs-head"><p>[ Demo concepts ]</p><p>03</p></div>
+        <div class="cs-grid">
+          <article class="cs-card" data-concept="0" data-prev="../concept/brace/index.html#anteprima" role="button" tabindex="0" aria-label="Open the brace case study, restaurant">
+            <div class="cs-media">
+              <img src="https://images.unsplash.com/photo-1689781307118-030db9290d38?auto=format&fit=crop&w=900&h=1060&q=75" alt="" loading="lazy" />
+              <div class="cs-prev" aria-hidden="true"><div class="cs-bar"><i></i><i></i><i></i></div><div class="cs-screen"></div></div>
+            </div>
+            <div class="cs-cap">
+              <div><h3 class="cs-name cs-name--brace">brace</h3><p>2026© Concept · Restaurant</p></div>
+              <ul class="cs-svc"><li>Design</li><li>Development</li><li class="off">E-commerce</li><li>SEO</li><li class="off">Content</li><li>Visual identity</li></ul>
+            </div>
+          </article>
+          <article class="cs-card" data-concept="1" role="button" tabindex="0" aria-label="Open the Ferri &amp; Associati case study, accountants">
+            <div class="cs-media">
+              <img src="https://images.unsplash.com/photo-1761381520581-e2ac300b829d?auto=format&fit=crop&w=900&h=1060&q=75&sat=-100" alt="" loading="lazy" />
+              <div class="cs-prev" aria-hidden="true"><div class="cs-bar"><i></i><i></i><i></i></div><div class="cs-screen"></div></div>
+            </div>
+            <div class="cs-cap">
+              <div><h3 class="cs-name cs-name--ferri">Ferri &amp; Associati</h3><p>2026© Concept · Accountants</p></div>
+              <ul class="cs-svc"><li>Design</li><li>Development</li><li class="off">E-commerce</li><li class="off">SEO</li><li>Content</li><li>Visual identity</li></ul>
+            </div>
+          </article>
+          <article class="cs-card" data-concept="2" data-prev="../concept/norda/index.html" role="button" tabindex="0" aria-label="Open the NORDA case study, online store">
+            <div class="cs-media">
+              <img src="https://images.unsplash.com/photo-1721713168896-11db10d9740b?auto=format&fit=crop&w=900&h=1060&q=75" alt="" loading="lazy" />
+              <div class="cs-prev" aria-hidden="true"><div class="cs-bar"><i></i><i></i><i></i></div><div class="cs-screen"></div></div>
+            </div>
+            <div class="cs-cap">
+              <div><h3 class="cs-name cs-name--norda">NORDA</h3><p>2026© Concept · Online store</p></div>
+              <ul class="cs-svc"><li>Design</li><li>Development</li><li>E-commerce</li><li class="off">SEO</li><li class="off">Content</li><li>Visual identity</li></ul>
+            </div>
+          </article>
         </div>
-        <p class="reelshow__note">Demo concepts · Click to see them up close</p>
+        <p class="cs-note">Names and businesses are examples · <a href="#contatti">The next one could be yours →</a></p>
       </div>
     </section>
 
@@ -423,9 +448,9 @@
 
   <!-- Scroll fluido (libreria Lenis) -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script src="../script.js?v=23"></script>
+  <script src="../script.js?v=24"></script>
   <script src="../liquid.js?v=4"></script>
-  <script src="../motion.js?v=8"></script>
+  <script src="../motion.js?v=9"></script>
   <script src="../scroll-hint.js?v=3"></script>
   <script src="../transition.js?v=1"></script>
 </body>
