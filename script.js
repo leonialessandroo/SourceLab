@@ -1,6 +1,9 @@
 // ✏️ Email a cui arrivano le richieste del modulo contatti
 const EMAIL = "studio@sourcelab.it";
 
+// lingua della pagina: le pagine in /en/ hanno <html lang="en">
+const EN = document.documentElement.lang === "en";
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = matchMedia("(hover: hover)").matches;
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -178,7 +181,9 @@ if (reduceMotion || fromPage) {
 const cmodal = document.getElementById("cmodal");
 const cTitle = document.getElementById("cmodal-title");
 const slides = [...cmodal.querySelectorAll(".slide")];
-const NAMES = ["Brace — Ristorante", "Ferri & Associati — Commercialisti", "NORDA — Negozio online"];
+const NAMES = EN
+  ? ["Brace — Restaurant", "Ferri & Associati — Accountants", "NORDA — Online store"]
+  : ["Brace — Ristorante", "Ferri & Associati — Commercialisti", "NORDA — Negozio online"];
 let currentConcept = 0;
 // i concept "dal vivo": il sito demo vero, in scala dentro il mockup
 const fitLive = (scr) => {
@@ -199,7 +204,7 @@ const lives = [...cmodal.querySelectorAll(".live")].map((f) => {
   const cover = document.createElement("button");
   cover.type = "button";
   cover.className = "live-cover";
-  cover.innerHTML = `<span><i class="live-dot"></i>${touchUI ? "Tocca" : "Clicca"} per ${phone ? "provarlo" : "esplorarlo tu"}</span>`;
+  cover.innerHTML = `<span><i class="live-dot"></i>${EN ? `${touchUI ? "Tap" : "Click"} to ${phone ? "try it" : "explore it yourself"}` : `${touchUI ? "Tocca" : "Clicca"} per ${phone ? "provarlo" : "esplorarlo tu"}`}</span>`;
   scr.append(cover);
   const L = { f, scr, y: 0, idle: 0, hold: 0, seen: false, speed: phone ? 95 : 80 };
   const wake = () => { L.idle = performance.now(); };
@@ -351,7 +356,7 @@ const swapReel = () => {
   reelFrames[reelI].classList.add("is-on");
   const c = reelFrames[reelI].dataset.concept;
   document.getElementById("reel-tag").textContent = c ? `Concept · ${NAMES[c]}` : "Source Lab";
-  document.getElementById("reel-play").textContent = c ? "[ Apri il concept ]" : "[ Parliamone ]";
+  document.getElementById("reel-play").textContent = c ? (EN ? "[ Open the concept ]" : "[ Apri il concept ]") : (EN ? "[ Let's talk ]" : "[ Parliamone ]");
   document.querySelectorAll(".reelshow__dots i").forEach((d, k) => d.classList.toggle("is-on", k === reelI));
 };
 // motion.js, se presente, fa il cambio "a quadrati" (window.reelTransition)
@@ -391,7 +396,7 @@ const setMenu = (open) => {
   menu.classList.toggle("is-open", open);
   menu.setAttribute("aria-hidden", String(!open));
   menuBtn.setAttribute("aria-expanded", String(open));
-  menuBtn.textContent = open ? "Chiudi" : "Menu";
+  menuBtn.textContent = open ? (EN ? "Close" : "Chiudi") : "Menu";
   document.body.style.overflow = open ? "hidden" : "";
   open ? lenis?.stop() : lenis?.start();
 };
@@ -406,8 +411,8 @@ addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 document.getElementById("contact-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const d = new FormData(e.target);
-  const subject = `Richiesta ${d.get("servizio")} — ${d.get("nome")}`;
-  const body = `Nome: ${d.get("nome")}\nEmail: ${d.get("email")}\nServizio: ${d.get("servizio")}\n\n${d.get("messaggio")}`;
+  const subject = `${EN ? "Request" : "Richiesta"} ${d.get("servizio")} — ${d.get("nome")}`;
+  const body = `${EN ? "Name" : "Nome"}: ${d.get("nome")}\nEmail: ${d.get("email")}\n${EN ? "Service" : "Servizio"}: ${d.get("servizio")}\n\n${d.get("messaggio")}`;
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById("form-status").textContent = "Grazie! Si sta aprendo il tuo programma di posta.";
+  document.getElementById("form-status").textContent = EN ? "Thanks! Your email app is opening." : "Grazie! Si sta aprendo il tuo programma di posta.";
 });

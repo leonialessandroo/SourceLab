@@ -456,3 +456,15 @@ em { font-family: inherit; font-style: normal; }
 .case__arco { width: 54px; height: 54px; margin-bottom: 14px; }
 .case__arco path { fill: none; stroke: #d9772b; stroke-width: 15; }
 .case--brace .case__idLogo { align-content: center; }
+
+/* interruttore lingua IT / EN nell'header: la lingua attuale è piena, l'altra attenuata */
+.header .lang { gap: 5px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+.header .lang span { opacity: .45; transition: opacity .3s; }
+.header .lang span.is-on, .header .lang:hover span { opacity: 1; }
+.header .lang i { font-style: normal; opacity: .3; }
+.header .pill { white-space: nowrap; }
+@media (max-width: 640px) {
+  .header__right { gap: 2px; }
+  .header .pill { padding: 7px 9px; }
+  .header .lang { font-size: 11px; gap: 3px; }
+}

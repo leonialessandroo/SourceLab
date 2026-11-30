@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOURCE LAB — Custom-built websites</title>
+  <meta name="description" content="SOURCE LAB is a digital studio in Italy that designs and builds custom websites, online stores and landing pages." />
+  <link rel="alternate" hreflang="it" href="https://sourcelab.it/" />
+  <link rel="alternate" hreflang="en" href="https://sourcelab.it/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://sourcelab.it/" />
+  <!-- se arrivi da un'altra pagina del sito, lo schermo parte coperto dai quadrati viola -->
+  <script>try { if (sessionStorage.getItem("sl-pt")) document.documentElement.classList.add("pt-in"); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;800;900&family=Geist+Mono:wght@300;400&family=Fraunces:opsz,wght@9..144,300..700&family=Work+Sans:wght@300..600&family=Libre+Caslon+Display&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400&family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=10" />
+  <link rel="stylesheet" href="../concepts.css?v=8" />
+  <link rel="stylesheet" href="../editorial.css?v=17" />
+  <link rel="stylesheet" href="../motion.css?v=11" />
+</head>
+<body>
+
+
+  <!-- ================= INTRO / LOADER ================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <canvas id="loader-canvas"></canvas>
+    <div class="loader__ui">
+      <span class="loader__corner tl mono">Source Lab®</span>
+      <span class="loader__corner tr mono">Digital studio</span>
+      <div class="loader__center">
+        <div class="loader__mark" id="loader-mark"></div>
+        <div class="loader__name">SOURCE LAB</div>
+        <div class="loader__sub mono">( web design &amp; development )</div>
+      </div>
+      <span class="loader__corner bl mono">Loading</span>
+      <span class="loader__corner br mono"><span id="loader-num">000</span></span>
+    </div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <a href="#contatti" class="pill pill--ghost"><span class="dot"></span>Contact us</a>
+    <a href="#top" class="logo" aria-label="Home">SOURCE LAB</a>
+    <nav class="header__right">
+      <a href="about.html" class="pill hide-sm">About</a>
+      <a href="#lavori" class="pill hide-sm">Work</a>
+      <a href="../index.html" class="pill lang" hreflang="it" lang="it" aria-label="Versione italiana"><span>IT</span><i aria-hidden="true">/</i><span class="is-on">EN</span></a>
+      <button class="pill" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </nav>
+  </header>
+
+  <!-- ================= MENU OVERLAY ================= -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <nav class="menu__links">
+      <a href="#top" data-i="01">Home</a>
+      <a href="#lavori" data-i="02">Work</a>
+      <a href="about.html" data-i="03">About</a>
+      <a href="#prezzi" data-i="04">Packages</a>
+      <a href="#contatti" data-i="05">Contact</a>
+    </nav>
+    <div class="menu__foot mono">
+      <span>studio@sourcelab.it</span>
+      <span>+39 351 911 6103</span>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" data-theme="dark">
+      <!-- Logo grande "liquido": passa il mouse sopra per muovere l'acqua.
+           ✏️ Le parole e le composizioni si cambiano in script.js (LIQUID_LAYOUTS) -->
+      <canvas id="liquid" aria-hidden="true"></canvas>
+      <div class="hero__bottom">
+      <h1 class="hero__title" id="hero-title">
+        SOURCE LAB designs and builds custom websites that help your business grow.
+      </h1>
+        <a href="#lavori" class="hero__scroll hero__scroll--mouse"><span class="mouse-ico" aria-hidden="true"></span><span class="hint-desk">Scroll to explore</span><span class="finger-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></svg></span><span class="hint-touch">Scroll</span></a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         INTRO — la pagina si "apre" sulla carta
+         ============================================================ -->
+    <section class="ed ed-intro" id="lavori" data-theme="light">
+      <p class="ed-label reveal">Web design &amp; development studio</p>
+      <h2 class="ed-statement">Custom websites for those who want to <em>stand out</em>.</h2>
+      <ul class="ed-tags reveal"><li>Design</li><li>Development</li><li>E-commerce</li><li>SEO</li><li>Maintenance</li></ul>
+      <!-- Riquadro "showreel": cresce mentre scorri e mostra a rotazione i nostri concept -->
+      <div class="ed-reel" id="reel">
+        <div class="ed-reel__inner reelshow" role="button" tabindex="0" aria-label="Open the concept">
+          <figure class="is-on" data-concept="0" style="--img:url('https://images.unsplash.com/photo-1689781307118-030db9290d38?auto=format&fit=crop&w=1600&q=75')"><b class="shelf__logo shelf__logo--brace">brace</b></figure>
+          <figure class="is-bw" data-concept="1" style="--img:url('https://images.unsplash.com/photo-1761381520581-e2ac300b829d?auto=format&fit=crop&w=1600&q=75')"><b class="shelf__logo shelf__logo--ferri">Ferri &amp; Associati</b></figure>
+          <figure data-concept="2" style="--img:url('https://images.unsplash.com/photo-1571513800374-df1bbe650e56?auto=format&fit=crop&w=1600&q=75')"><b class="shelf__logo shelf__logo--norda">NORDA</b></figure>
+          <figure class="reelshow__end"><b>The next one<br /><em>could be yours.</em></b></figure>
+          <!-- quadrati che coprono e scoprono le immagini (motion.js) -->
+          <canvas class="reel-tiles" id="reel-tiles" aria-hidden="true"></canvas>
+          <span class="reelshow__tag" id="reel-tag">Concept · Brace — Restaurant</span>
+          <span class="reelshow__play" id="reel-play">[ Open the concept ]</span>
+          <span class="reelshow__dots"><i class="is-on"></i><i></i><i></i><i></i></span>
+        </div>
+        <p class="reelshow__note">Demo concepts · Click to see them up close</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MANIFESTO — la frase si "accende" parola per parola mentre scorri,
+         poi lo schermo si allaga di viola (ispirato a Monogrid)
+         ✏️ Modifica qui la frase
+         ============================================================ -->
+    <section class="mg-manifesto" id="manifesto" data-theme="dark">
+      <div class="mg-sticky">
+        <div class="mg-flood" aria-hidden="true"></div>
+        <!-- transizione a quadrati: il viola si rompe in blocchi e sotto appare la sezione successiva -->
+        <canvas class="mg-tiles" id="mg-tiles" aria-hidden="true"></canvas>
+        <p class="mg-label" data-scramble>[ Our approach ]</p>
+        <h2 class="mg-words" id="mg-words">We design and code every site from scratch, no templates, because your business deserves to be remembered.</h2>
+        <div class="mg-meter" aria-hidden="true"><span>Scroll</span><b id="mg-count">000</b><span>Discover</span></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COSA FACCIAMO — lista al centro, immagini che volano verso l'alto.
+         Le immagini sono "a pixel" viola; passandoci sopra col mouse
+         si rivelano a colori e si deformano (WebGL, file motion.js)
+         ✏️ Modifica qui servizi e immagini (data-src)
+         ============================================================ -->
+    <section class="mg-services" id="servizi" data-theme="dark">
+      <div class="mg-sticky">
+        <canvas class="mg-canvas" id="mg-canvas" aria-hidden="true"></canvas>
+        <div class="mg-flyers" id="mg-flyers" aria-hidden="true">
+          <div class="mg-fly" style="--x:6%;--w:13vw;--ar:.75" data-speed="1.15" data-offset="0.00" data-src="https://images.unsplash.com/photo-1643139863038-7355941e9e89?auto=format&fit=crop&w=700&q=70"></div>
+          <div class="mg-fly" style="--x:74%;--w:17vw;--ar:.8" data-speed="0.95" data-offset="0.12" data-src="https://images.unsplash.com/photo-1677111105589-18eb5ca22aba?auto=format&fit=crop&w=700&q=70"></div>
+          <div class="mg-fly" style="--x:24%;--w:11vw;--ar:1" data-speed="1.35" data-offset="0.28" data-src="https://images.unsplash.com/photo-1653481351422-91ceed9c94bd?auto=format&fit=crop&w=700&q=70"></div>
+          <div class="mg-fly" style="--x:58%;--w:12vw;--ar:.7" data-speed="1.1" data-offset="0.40" data-src="https://images.unsplash.com/photo-1560253740-f0e82b766d72?auto=format&fit=crop&w=700&q=70"></div>
+          <div class="mg-fly" style="--x:86%;--w:10vw;--ar:.75" data-speed="1.25" data-offset="0.55" data-src="https://images.unsplash.com/photo-1671869203911-cdaab14b9811?auto=format&fit=crop&w=700&q=70"></div>
+          <div class="mg-fly" style="--x:3%;--w:16vw;--ar:1.25" data-speed="0.9" data-offset="0.62" data-src="https://images.unsplash.com/photo-1551902675-a415b7df1ba1?auto=format&fit=crop&w=700&q=70"></div>
+          <div class="mg-fly" style="--x:40%;--w:13vw;--ar:.75" data-speed="1.2" data-offset="0.78" data-src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?auto=format&fit=crop&w=700&q=70"></div>
+          <div class="mg-fly" style="--x:68%;--w:14vw;--ar:.8" data-speed="1.0" data-offset="0.90" data-src="https://images.unsplash.com/photo-1676731820551-4b2988ae4e29?auto=format&fit=crop&w=700&q=70"></div>
+          <div class="mg-fly" style="--x:14%;--w:12vw;--ar:.6" data-speed="1.3" data-offset="1.02" data-src="https://images.unsplash.com/photo-1653549892798-c8596ad08ee6?auto=format&fit=crop&w=700&q=70"></div>
+        </div>
+        <div class="mg-center">
+          <p class="mg-label" data-scramble>[ What we do ]</p>
+          <ul class="mg-list" id="mg-list">
+            <li class="is-on">Websites</li>
+            <li>E-commerce</li>
+            <li>Landing page</li>
+            <li>Visual identity</li>
+            <li>SEO &amp; speed</li>
+          </ul>
+        </div>
+        <p class="mg-hint" aria-hidden="true">Hover over the images</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FASCIA CINETICA — due righe giganti che scorrono in direzioni
+         opposte e si inclinano con la velocità dello scroll
+         ============================================================ -->
+    <section class="mg-band" data-theme="dark" aria-hidden="true">
+      <div class="mg-band__row" data-dir="1"><span>Source Lab ✳ Source Lab ✳ Source Lab ✳ </span><span>Source Lab ✳ Source Lab ✳ Source Lab ✳ </span><span>Source Lab ✳ Source Lab ✳ Source Lab ✳ </span></div>
+      <div class="mg-band__row mg-band__row--o" data-dir="-1"><span>Custom sites ✳ Design ✳ Development ✳ E-commerce ✳ </span><span>Custom sites ✳ Design ✳ Development ✳ E-commerce ✳ </span><span>Custom sites ✳ Design ✳ Development ✳ E-commerce ✳ </span></div>
+    </section>
+
+    <!-- ============================================================
+         PACCHETTI — lista editoriale che si apre al passaggio del mouse
+         ✏️ Modifica qui nomi e caratteristiche (i prezzi si danno su preventivo)
+         ============================================================ -->
+    <section class="ed ed-packs" id="prezzi" data-theme="light">
+      <div class="ed-head">
+        <div><p class="ed-label">Packages</p><h2>Ways to <em>get started</em>.</h2></div>
+        <a href="#contatti" class="ed-btn">Ask for a quote</a>
+      </div>
+      <ul class="packs">
+        <li class="pack reveal">
+          <button class="pack__row"><span class="pack__name">Landing Page</span><span class="pack__line">One page, one goal.</span><span class="pack__price">On quote</span><i>+</i></button>
+          <div class="pack__more"><div><ul><li>1 custom page</li><li>Contact form</li><li>Live in about 2 weeks</li></ul><a href="#contatti" data-choose="Landing Page">Ask for a quote →</a></div></div>
+        </li>
+        <li class="pack reveal">
+          <button class="pack__row"><span class="pack__name">Business Website</span><span class="pack__line">Present your business, properly.</span><span class="pack__price">On quote</span><i>+</i></button>
+          <div class="pack__more"><div><ul><li>Up to 6 pages</li><li>A blog you can manage</li><li>Live in about 4 weeks</li></ul><a href="#contatti" data-choose="Business Website">Ask for a quote →</a></div></div>
+        </li>
+        <li class="pack reveal">
+          <button class="pack__row"><span class="pack__name">E-commerce</span><span class="pack__line">Sell online, from day one.</span><span class="pack__price">On quote</span><i>+</i></button>
+          <div class="pack__more"><div><ul><li>Catalogue and payments</li><li>Orders and shipping</li><li>Live in about 6 weeks</li></ul><a href="#contatti" data-choose="E-commerce">Ask for a quote →</a></div></div>
+        </li>
+        <li class="pack reveal">
+          <button class="pack__row"><span class="pack__name">Maintenance</span><span class="pack__line">Hosting, updates, support.</span><span class="pack__price">On quote</span><i>+</i></button>
+          <div class="pack__more"><div><ul><li>Hosting and domain</li><li>Backups and security</li><li>Direct support</li></ul><a href="#contatti" data-choose="Not sure yet">Ask for a quote →</a></div></div>
+        </li>
+      </ul>
+      <p class="ed-note ed-note--quote">Every project is different. <a href="#contatti">Write to us for a first quote →</a></p>
+    </section>
+
+    <!-- ============================================================
+         CONTATTI
+         ============================================================ -->
+    <section class="ed ed-contact" id="contatti" data-theme="light">
+      <div class="contact__grid">
+        <div class="contact__left">
+          <p class="ed-label">Contact</p>
+          <h2 class="contact__title">Got a project?<br /><em>Let's talk.</em></h2>
+          <a class="contact__mail" href="mailto:studio@sourcelab.it">studio@sourcelab.it</a>
+          <div class="faq">
+            <details><summary>How long does it take?<span>+</span></summary><p>From 2 to 6 weeks, depending on the package.</p></details>
+            <details><summary>Can I edit it myself?<span>+</span></summary><p>Yes, with a simple panel. We'll show you how to use it.</p></details>
+            <details><summary>How does payment work?<span>+</span></summary><p>50% at the start and 50% at launch.</p></details>
+          </div>
+        </div>
+        <form class="form" id="contact-form">
+          <fieldset class="choices">
+            <legend>What do you need?</legend>
+            <label><input type="radio" name="servizio" value="Landing Page" /><span>Landing Page</span></label>
+            <label><input type="radio" name="servizio" value="Business Website" checked /><span>Business Website</span></label>
+            <label><input type="radio" name="servizio" value="E-commerce" /><span>E-commerce</span></label>
+            <label><input type="radio" name="servizio" value="Not sure yet" /><span>Not sure yet</span></label>
+          </fieldset>
+          <label>Name<input type="text" name="nome" required placeholder="Jane Smith" /></label>
+          <label>Email<input type="email" name="email" required placeholder="jane@company.com" /></label>
+          <label>A few words about the project<textarea name="messaggio" rows="3" placeholder="Optional"></textarea></label>
+          <button type="submit" class="ed-btn ed-btn--big">Book a free call</button>
+          <p class="form__status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer ed-footer" data-theme="dark">
+    <div class="ed-footer__top">
+      <div>
+        <p class="ed-label">Ready to start?</p>
+        <a class="ed-footer__cta" href="#contatti">Let's talk about your project <span>→</span></a>
+      </div>
+      <a class="ed-footer__mail" href="mailto:studio@sourcelab.it">studio@sourcelab.it</a>
+    </div>
+    <div class="ed-footer__cols">
+      <div><small>Site</small><a href="#lavori">Work</a><a href="about.html">About</a><a href="#prezzi">Packages</a><a href="#contatti">Contact</a></div>
+      <div><small>Studio</small><span>Web design &amp; development</span><span>By appointment,</span><span>also on video call</span></div>
+      <div><small>Contact</small><a href="mailto:studio@sourcelab.it">studio@sourcelab.it</a><a href="tel:+393519116103">+39 351 911 6103</a></div>
+      <div class="ed-footer__up"><a href="#top">Back to top ↑</a></div>
+    </div>
+    <div class="ed-footer__mark" aria-hidden="true">SOURCE LAB</div>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Source Lab</span>
+      <span><a href="#">Privacy</a> · <a href="#">Cookies</a></span>
+      <span>We built this site ourselves.</span>
+    </div>
+  </footer>
+
+
+  <!-- ================= CONCEPT APERTO A SCHERMO INTERO ================= -->
+  <div class="cmodal" id="cmodal" aria-hidden="true" data-lenis-prevent>
+    <div class="cmodal__bar">
+      <span class="cmodal__title" id="cmodal-title"></span>
+      <div class="cmodal__nav"><button data-step="-1" aria-label="Previous concept">←</button><button data-step="1" aria-label="Next concept">→</button><button class="cmodal__close" aria-label="Close">Close ✕</button></div>
+    </div>
+    <div class="cmodal__body">
+        <div class="showcase__slides">
+          <!-- ================= CONCEPT 1 — BRACE (ristorante) =================
+               Riferimento: siti di ristoranti come Noma e Dishoom.
+               Sobrio, tipografico, foto grandi, una storia vera. -->
+          <article class="slide case case--brace" data-slide="0">
+            <header class="case__cover">
+              <div class="case__coverTop"><span>Concept 01 — Restaurant</span><span>Source Lab · Case study</span></div>
+              <h2 class="case__logo">brace</h2>
+              <div class="case__coverBottom"><p class="case__lead">A website for a family-run osteria that wants full tables: big photos, few words and a single invitation to book.</p><dl class="case__meta"><div><dt>Client</dt><dd>Family osteria</dd></div><div><dt>Package</dt><dd>Landing Page</dd></div><div><dt>Timeline</dt><dd>About 2 weeks</dd></div><div><dt>Services</dt><dd>Design, development, SEO</dd></div></dl></div>
+            </header>
+            <div class="case__hero">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span>brace — concept live</span><a class="browser__open" href="../concept/brace/index.html" target="_blank" rel="noopener">Open the demo site ↗</a></div>
+                <div class="browser__screen browser__screen--live"><iframe class="live" data-src="../concept/brace/index.html" data-w="1440" title="The brace demo site" loading="lazy"></iframe></div>
+              </div>
+            </div>
+            <div class="case__text">
+              <div><span class="case__num">01</span><h3>The challenge</h3><p>Thirty years of history and loyal guests, but online the osteria conveyed nothing of its fire, and bookings only came in by phone.</p></div>
+              <div><span class="case__num">02</span><h3>The solution</h3><p>A site that scrolls like an evening out: you enter through the mouth of the oven, the story lights up word by word and a thread of embers leads you to your table.</p></div>
+              <div><span class="case__num">03</span><h3>The result</h3><p>Opening hours always up to date (the site knows if the fire is lit) and a booking request that writes itself, even on a phone.</p></div>
+            </div>
+            <div class="case__duo">
+              <div class="case__phone"><div class="phone"><div class="phone__screen phone__screen--live"><iframe class="live" data-src="../concept/brace/index.html" data-w="390" title="The brace demo site on a phone" loading="lazy" tabindex="-1"></iframe></div></div></div>
+              <figure class="case__img" style="--img:url('https://images.unsplash.com/photo-1625944525803-d510d5a4a262?auto=format&fit=crop&w=1200&q=75')"></figure>
+            </div>
+            <section class="case__identity">
+              <div class="case__secHead"><span class="case__num">04</span><h3>Identity</h3><p>Logo, typefaces, colours and interface elements: one consistent system, designed for this client only.</p></div>
+              <div class="case__idGrid">
+                <div class="case__idLogo"><svg class="case__arco" viewBox="0 0 100 100" aria-hidden="true"><path d="M26 92V50a24 24 0 0 1 48 0v42"/></svg><b class="case__logo case__logo--sm">brace</b><small>Symbol and logotype: the arch of the wood-fired oven</small></div>
+                <div class="case__idType">
+                  <div class="case__spec case__spec--head"><span class="case__aa">Aa</span><div><b>Fraunces</b><p>A soft, warm serif, like a hand-painted sign.</p><span class="case__abc">ABCDEFGHIJKLM abcdefghijklm 0123456789</span></div></div>
+                  <div class="case__spec case__spec--body"><span class="case__aa">Aa</span><div><b>Work Sans</b><p>Clean and legible for menus, hours and prices.</p></div></div>
+                </div>
+                <div class="case__idColors"><div class="case__swatch" style="--sw:#f1ece2;--tx:#17130f"><span>Paper</span><code>#f1ece2</code></div><div class="case__swatch" style="--sw:#2f3b2b;--tx:#fafaf8"><span>Forest</span><code>#2f3b2b</code></div><div class="case__swatch" style="--sw:#8f3f22;--tx:#fafaf8"><span>Ember</span><code>#8f3f22</code></div><div class="case__swatch" style="--sw:#26231e;--tx:#fafaf8"><span>Ink</span><code>#26231e</code></div></div>
+                <div class="case__idUi"><small>Elements</small><div><span class="ui-btn">Book a table →</span><span class="ui-tag">Autumn menu</span></div></div>
+              </div>
+            </section>
+            <button class="case__next case__next--ferri" data-step="1"><span>Next concept</span><b>Ferri &amp; Associati →</b></button>
+          </article>
+
+          <!-- ================= CONCEPT 2 — FERRI & ASSOCIATI (commercialisti) =================
+               Editoriale in bianco e nero: poco testo, foto grandi,
+               ritratti degli associati come in una rivista. -->
+          <article class="slide case case--ferri" data-slide="1">
+            <header class="case__cover">
+              <div class="case__coverTop"><span>Concept 02 — Accountants</span><span>Source Lab · Case study</span></div>
+              <h2 class="case__logo">Ferri &amp; Associati</h2>
+              <div class="case__coverBottom"><p class="case__lead">The website of an accounting firm that wants to be seen for what it is: authoritative, discreet, made of people.</p><dl class="case__meta"><div><dt>Client</dt><dd>Accounting firm</dd></div><div><dt>Package</dt><dd>Business Website</dd></div><div><dt>Timeline</dt><dd>About 4 weeks</dd></div><div><dt>Services</dt><dd>Design, development, content</dd></div></dl></div>
+            </header>
+            <div class="case__hero">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span>ferri &amp; associati — concept</span></div>
+                <div class="browser__screen"><div class="page c2">
+                  <nav><b class="c2__mark">Ferri &amp; Associati</b><span>Studio&ensp;&ensp;&ensp;Persone&ensp;&ensp;&ensp;Competenze&ensp;&ensp;&ensp;Contatti</span></nav>
+                  <header class="c2__hero">
+                    <div class="c2__heroTop"><small>Dottori commercialisti<br />Da vent'anni</small><h4>Numeri,<br />con discrezione.</h4></div>
+                    <div class="c2__heroImg" style="--img:url('https://images.unsplash.com/photo-1761381520581-e2ac300b829d?auto=format&fit=crop&w=1600&q=75')"></div>
+                  </header>
+                  <section class="c2__intro"><small>Lo studio</small><p>Da vent'anni accompagniamo imprese e famiglie nelle scelte che contano. Pochi clienti, seguiti da vicino.</p></section>
+                  <section class="c2__people">
+                    <div class="c2__head"><small>Le persone</small><small>04</small></div>
+                    <div class="c2__grid">
+                      <figure><i style="--img:url('https://images.unsplash.com/photo-1453396450673-3fe83d2db2c4?auto=format&fit=crop&w=600&q=75')"></i><figcaption>Marco Ferri<small>Socio fondatore</small></figcaption></figure>
+                      <figure><i style="--img:url('https://images.unsplash.com/photo-1733348137479-2e726d326d9b?auto=format&fit=crop&w=600&q=75')"></i><figcaption>Elena Sarti<small>Socia</small></figcaption></figure>
+                      <figure><i style="--img:url('https://images.unsplash.com/photo-1608235882291-02e3b888f3ee?auto=format&fit=crop&w=600&q=75')"></i><figcaption>Luca Morandi<small>Fiscalità d'impresa</small></figcaption></figure>
+                      <figure><i style="--img:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=75')"></i><figcaption>Giulia Conti<small>Successioni</small></figcaption></figure>
+                    </div>
+                  </section>
+                  <section class="c2__index">
+                    <small>Competenze</small>
+                    <ol><li><span>01</span>Contabilità e bilancio</li><li><span>02</span>Fiscalità d'impresa</li><li><span>03</span>Operazioni societarie</li><li><span>04</span>Patrimoni e successioni</li></ol>
+                  </section>
+                  <section class="c2__wide" style="--img:url('https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=1600&q=75')"><span>Lo studio</span></section>
+                  <footer>
+                    <div><small>Indirizzo</small>In centro città<br />Indirizzo di esempio</div>
+                    <div><small>Contatti</small>Scrivici o chiamaci<br />Rispondiamo entro un giorno</div>
+                    <div><small>Ricevimento</small>Lun–Ven, su appuntamento</div>
+                    <b class="c2__mark c2__mark--big">Ferri &amp; Associati</b>
+                  </footer>
+                </div></div>
+              </div>
+            </div>
+            <div class="case__text">
+              <div><span class="case__num">01</span><h3>The challenge</h3><p>A prestigious firm whose website was generic, identical to a hundred other firms.</p></div>
+              <div><span class="case__num">02</span><h3>The solution</h3><p>An editorial site in black and white: few words, the partners' portraits at the centre and their expertise in a clear index.</p></div>
+              <div><span class="case__num">03</span><h3>The result</h3><p>An image that lives up to the firm, reassures people who come by word of mouth and helps them pick the right person at a glance.</p></div>
+            </div>
+            <div class="case__duo">
+              <div class="case__phone"><div class="phone"><div class="phone__screen"><div class="page m2">
+                <nav><b class="c2__mark">Ferri &amp; Associati</b><span>Menu</span></nav>
+                <header><small>Dottori commercialisti</small><h4>Numeri, con discrezione.</h4></header>
+                <div class="m2__img" style="--img:url('https://images.unsplash.com/photo-1761381520581-e2ac300b829d?auto=format&fit=crop&w=600&q=75')"></div>
+                <div class="m2__grid">
+                  <figure><i style="--img:url('https://images.unsplash.com/photo-1453396450673-3fe83d2db2c4?auto=format&fit=crop&w=300&q=75')"></i><figcaption>Marco Ferri</figcaption></figure>
+                  <figure><i style="--img:url('https://images.unsplash.com/photo-1733348137479-2e726d326d9b?auto=format&fit=crop&w=300&q=75')"></i><figcaption>Elena Sarti</figcaption></figure>
+                  <figure><i style="--img:url('https://images.unsplash.com/photo-1608235882291-02e3b888f3ee?auto=format&fit=crop&w=300&q=75')"></i><figcaption>Luca Morandi</figcaption></figure>
+                  <figure><i style="--img:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=75')"></i><figcaption>Giulia Conti</figcaption></figure>
+                </div>
+                <ol class="m2__index"><li>Contabilità e bilancio</li><li>Fiscalità d'impresa</li><li>Patrimoni e successioni</li></ol>
+              </div></div></div></div>
+              <figure class="case__img is-bw" style="--img:url('https://images.unsplash.com/photo-1453396450673-3fe83d2db2c4?auto=format&fit=crop&w=1200&q=75')"></figure>
+            </div>
+            <section class="case__identity">
+              <div class="case__secHead"><span class="case__num">04</span><h3>Identity</h3><p>Logo, typefaces, colours and interface elements: one consistent system, designed for this client only.</p></div>
+              <div class="case__idGrid">
+                <div class="case__idLogo"><b class="case__logo case__logo--sm">Ferri &amp; Associati</b><small>Logotype</small></div>
+                <div class="case__idType">
+                  <div class="case__spec case__spec--head"><span class="case__aa">Aa</span><div><b>Libre Caslon Display</b><p>A traditional serif for a long-standing firm: authoritative and trustworthy.</p><span class="case__abc">ABCDEFGHIJKLM abcdefghijklm 0123456789</span></div></div>
+                  <div class="case__spec case__spec--body"><span class="case__aa">Aa</span><div><b>IBM Plex Sans</b><p>Precise and technical, with Plex Mono for numbers and labels.</p></div></div>
+                </div>
+                <div class="case__idColors"><div class="case__swatch" style="--sw:#fafaf8;--tx:#17130f"><span>White</span><code>#fafaf8</code></div><div class="case__swatch" style="--sw:#0d0d0d;--tx:#fafaf8"><span>Black</span><code>#0d0d0d</code></div><div class="case__swatch" style="--sw:#3a3a37;--tx:#fafaf8"><span>Graphite</span><code>#3a3a37</code></div><div class="case__swatch" style="--sw:#8a8a85;--tx:#fafaf8"><span>Grey</span><code>#8a8a85</code></div></div>
+                <div class="case__idUi"><small>Elements</small><div><span class="ui-btn">Book an appointment</span><span class="ui-tag">01 — Business tax</span></div></div>
+              </div>
+            </section>
+            <button class="case__next case__next--norda" data-step="1"><span>Next concept</span><b>NORDA →</b></button>
+          </article>
+
+          <!-- ================= CONCEPT 3 — NORDA ================= -->
+          <article class="slide case case--norda" data-slide="2">
+            <header class="case__cover">
+              <div class="case__coverTop"><span>Concept 03 — Online store</span><span>Source Lab · Case study</span></div>
+              <h2 class="case__logo">NORDA</h2>
+              <div class="case__coverBottom"><p class="case__lead">An online store for a streetwear brand that sells in drops: big photos, products up front and a cart that wastes no time.</p><dl class="case__meta"><div><dt>Client</dt><dd>Streetwear · Online</dd></div><div><dt>Package</dt><dd>E-commerce</dd></div><div><dt>Timeline</dt><dd>About 6 weeks</dd></div><div><dt>Services</dt><dd>Design, e-commerce, payments</dd></div></dl></div>
+            </header>
+            <div class="case__hero">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span>norda — concept live</span><a class="browser__open" href="../concept/norda/index.html" target="_blank" rel="noopener">Open the demo store ↗</a></div>
+                <div class="browser__screen browser__screen--live"><iframe class="live" data-src="../concept/norda/index.html" data-w="1440" title="The NORDA demo store" loading="lazy"></iframe></div>
+              </div>
+            </div>
+            <div class="case__text">
+              <div><span class="case__num">01</span><h3>The challenge</h3><p>A brand that only sold in its shop and on Instagram, with no real online store and many orders lost in direct messages.</p></div>
+              <div><span class="case__num">02</span><h3>The solution</h3><p>A store that moves like the brand: drops with a countdown, instant filters, size picked right on the photo and a cart that slides in from the side.</p></div>
+              <div><span class="case__num">03</span><h3>The result</h3><p>Checkout on a phone in under a minute. Orders, shipping and returns in one place, no more lost messages.</p></div>
+            </div>
+            <div class="case__duo">
+              <div class="case__phone"><div class="phone"><div class="phone__screen phone__screen--live"><iframe class="live" data-src="../concept/norda/index.html" data-w="390" title="The NORDA demo store on a phone" loading="lazy" tabindex="-1"></iframe></div></div></div>
+              <figure class="case__img" style="--img:url('https://images.unsplash.com/photo-1493515322954-4fa727e97985?auto=format&fit=crop&w=1200&q=75')"></figure>
+            </div>
+            <section class="case__identity">
+              <div class="case__secHead"><span class="case__num">04</span><h3>Identity</h3><p>Logo, typefaces, colours and interface elements: one consistent system, designed for this client only.</p></div>
+              <div class="case__idGrid">
+                <div class="case__idLogo"><b class="case__logo case__logo--sm">NORDA<svg class="case__nord" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 21.5 22 12 16.6 2.5 22Z"/></svg></b><small>Logotype and symbol: the north arrow</small></div>
+                <div class="case__idType">
+                  <div class="case__spec case__spec--head"><span class="case__aa">Aa</span><div><b>Archivo Expanded Black</b><p>Wide and ultra-heavy, for headlines you can read from afar.</p><span class="case__abc">ABCDEFGHIJKLM abcdefghijklm 0123456789</span></div></div>
+                  <div class="case__spec case__spec--body"><span class="case__aa">Aa</span><div><b>Archivo + JetBrains Mono</b><p>Archivo for product cards and prices, the mono for the countdown.</p></div></div>
+                </div>
+                <div class="case__idColors"><div class="case__swatch" style="--sw:#ffffff;--tx:#0b0b0b"><span>White</span><code>#ffffff</code></div><div class="case__swatch" style="--sw:#0b0b0b;--tx:#fafaf8"><span>Black</span><code>#0b0b0b</code></div><div class="case__swatch" style="--sw:#2f4bff;--tx:#ffffff"><span>Ice</span><code>#2f4bff</code></div><div class="case__swatch" style="--sw:#f2f2f0;--tx:#0b0b0b"><span>Concrete</span><code>#f2f2f0</code></div></div>
+                <div class="case__idUi"><small>Elements</small><div><span class="ui-btn">Shop the drop</span><span class="ui-tag">-20%</span></div></div>
+              </div>
+            </section>
+            <button class="case__next case__next--brace" data-step="1"><span>Next concept</span><b>brace →</b></button>
+          </article>
+        </div>
+      <p class="showcase__note">Demo concepts: names and businesses are examples, the demo sites are in Italian · Photos: Unsplash</p>
+    </div>
+  </div>
+
+  <!-- Scroll fluido (libreria Lenis) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="../script.js?v=23"></script>
+  <script src="../liquid.js?v=4"></script>
+  <script src="../motion.js?v=8"></script>
+  <script src="../scroll-hint.js?v=3"></script>
+  <script src="../transition.js?v=1"></script>
+</body>
+</html>

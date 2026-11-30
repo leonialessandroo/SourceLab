@@ -28,7 +28,7 @@
     menu.classList.toggle("is-open", open);
     menu.setAttribute("aria-hidden", String(!open));
     menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.textContent = open ? "Chiudi" : "Menu";
+    menuBtn.textContent = open ? (document.documentElement.lang === "en" ? "Close" : "Chiudi") : "Menu";
     document.body.style.overflow = open ? "hidden" : "";
     open ? lenis?.stop() : lenis?.start();
   };
