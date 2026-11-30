@@ -467,7 +467,7 @@ em { font-family: inherit; font-style: normal; }
 .cs-bar i { width: 5px; height: 5px; border-radius: 50%; background: #c4bdb1; }
 .cs-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size; background: #f1ece2; }
 .cs-live { position: absolute; left: 0; top: 0; width: 1440px; border: 0; transform-origin: 0 0; pointer-events: none; }
-.cs-card:hover .cs-screen .page { animation: pageScroll 16s cubic-bezier(.45,0,.55,1) infinite alternate; }
+.cs-card:hover .cs-screen .page { animation: pageScroll 10s cubic-bezier(.45,0,.55,1) infinite alternate; }
 /* didascalia: nome e cliente a sinistra, servizi a destra (quelli non inclusi più chiari) */
 .cs-cap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 14px; font-size: 14px; line-height: 1.4; }
 .cs-name { font-size: 26px; font-weight: 400; line-height: 1.05; letter-spacing: -.01em; }
