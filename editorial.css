@@ -459,9 +459,9 @@ em { font-family: inherit; font-style: normal; }
 
 /* interruttore lingua IT / EN nell'header: la lingua attuale è piena, l'altra attenuata */
 .header .lang { gap: 5px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
-.header .lang span { opacity: .45; transition: opacity .3s; }
+.header .lang span { opacity: .62; transition: opacity .3s; }
 .header .lang span.is-on, .header .lang:hover span { opacity: 1; }
-.header .lang i { font-style: normal; opacity: .3; }
+.header .lang i { font-style: normal; opacity: .45; }
 .header .pill { white-space: nowrap; }
 @media (max-width: 640px) {
   .header__right { gap: 2px; }
