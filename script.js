@@ -328,6 +328,31 @@ if (canHover) csCards.forEach((card) => {
     setTimeout(() => { if (!card.matches(":hover")) f?.contentWindow?.scrollTo({ top: 0, behavior: "instant" }); }, 500);
   });
   addEventListener("resize", () => { fit(); scr.style.setProperty("--h", `${scr.clientHeight}px`); });
+
+  // la finestrella insegue il cursore: centrata sul mouse, con un ritardo morbido
+  const fl = card.querySelector(".cs-fl"), media = card.querySelector(".cs-media");
+  const p = { x: 0, y: 0, tx: 0, ty: 0 };
+  let follow = 0;
+  const place = () => fl.style.transform = `translate3d(${(p.x - fl.offsetWidth / 2).toFixed(1)}px, ${(p.y - fl.offsetHeight / 2).toFixed(1)}px, 0)`;
+  const chase = () => {
+    p.x += (p.tx - p.x) * 0.16; p.y += (p.ty - p.y) * 0.16;          // ✏️ 0.16 = quanto è svelta a seguire
+    place();
+    follow = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.3 ? requestAnimationFrame(chase) : 0;
+  };
+  const aim = (e, jump) => {
+    const r = media.getBoundingClientRect();
+    p.tx = e.clientX - r.left; p.ty = e.clientY - r.top;
+    if (jump || reduceMotion) { p.x = p.tx; p.y = p.ty; place(); return; }
+    if (!follow) follow = requestAnimationFrame(chase);
+  };
+  // i quadratini: sette punti presi a caso sul bordo della finestrella
+  const scatter = () => fl.querySelectorAll(".cs-dots i").forEach((d) => {
+    const side = Math.random() < 0.5, k = Math.round(Math.random() * 6) / 6;
+    d.style.left = `${(side ? k : Math.round(Math.random())) * 100}%`;
+    d.style.top = `${(side ? Math.round(Math.random()) : k) * 100}%`;
+  });
+  media.addEventListener("pointerenter", (e) => { scatter(); aim(e, true); });
+  media.addEventListener("pointermove", (e) => aim(e));
 });
 cmodal.querySelector(".cmodal__close").addEventListener("click", closeConcept);
 cmodal.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => showConcept(currentConcept + Number(b.dataset.step))));

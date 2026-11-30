@@ -454,9 +454,15 @@ em { font-family: inherit; font-style: normal; }
 .cs-media { position: relative; aspect-ratio: 6 / 7; overflow: hidden; background: #1a1714; }
 .cs-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .cs-card:hover .cs-media img { transform: scale(1.04); }
-/* la finestrella del sito: si apre dal basso */
-.cs-prev { position: absolute; left: 9%; right: 9%; top: 50%; translate: 0 -50%; background: #fff; box-shadow: 0 34px 60px -24px rgba(0,0,0,.55); clip-path: inset(100% 0 0 0); transition: clip-path .9s var(--ease); }
-.cs-card:hover .cs-prev, .cs-card:focus-visible .cs-prev { clip-path: inset(0); }
+/* la finestrella del sito: segue il mouse (centrata sul cursore, con un po' di ritardo),
+   si apre dal basso e viene tagliata dai bordi della foto */
+.cs-fl { position: absolute; left: 0; top: 0; width: 76%; pointer-events: none; will-change: transform; }
+.cs-prev { background: #fff; box-shadow: 0 34px 60px -24px rgba(0,0,0,.55); clip-path: inset(100% 0 0 0); transition: clip-path .8s var(--ease); }
+.cs-card:hover .cs-prev { clip-path: inset(0); }
+/* quadratini lime sparsi sul bordo: arrivano un attimo dopo */
+.cs-dots { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; }
+.cs-card:hover .cs-dots { opacity: 1; transition-delay: .35s; }
+.cs-dots i { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--accent-lime, #c6ff3d); }
 .cs-bar { display: flex; align-items: center; gap: 4px; height: 16px; padding: 0 7px; background: #ece8e1; }
 .cs-bar i { width: 5px; height: 5px; border-radius: 50%; background: #c4bdb1; }
 .cs-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size; background: #f1ece2; }
@@ -475,5 +481,5 @@ em { font-family: inherit; font-style: normal; }
 .cs-note a { color: var(--fg); border-bottom: 1px solid currentColor; }
 @media (max-width: 1000px) { .cs-cap { grid-template-columns: 1fr; gap: 12px; } }
 @media (max-width: 700px) { .cs-grid { grid-template-columns: 1fr; gap: 44px; } .cs-cap { grid-template-columns: 1fr 1fr; } }
-@media (hover: none) { .cs-prev { display: none; } }
-@media (prefers-reduced-motion: reduce) { .cs-media img, .cs-prev { transition: none; } .cs-card:hover .cs-screen .page { animation: none; } }
+@media (hover: none) { .cs-fl { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cs-media img, .cs-prev, .cs-dots { transition: none; } .cs-card:hover .cs-screen .page { animation: none; } }
