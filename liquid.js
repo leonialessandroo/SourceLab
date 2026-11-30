@@ -32,7 +32,8 @@ const SHINE = 1.0;           // intensità dei riflessi di luce
 //    I nomi delle scene si leggono in alto a sinistra (data-scenes nella hero).
 const VIDEO_CLIPS = ["processo-1.mp4", "processo-2.mp4", "processo-3.mp4", "processo-4.mp4", "processo-5.mp4", "processo-6.mp4"];
 const CLIP_MS = 3400;        // quanto dura ogni scena
-const VIDEO_DIM = 0.62;      // luminosità del video (più basso = più scuro, la scritta risalta di più)
+const SHOW_WORDMARK = false; // ✏️ true = torna la scritta SOURCE LAB viola sopra il video
+const VIDEO_DIM = 0.72;      // luminosità del video (più basso = più scuro, la scritta risalta di più)
 const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.currentScript.src : location.href).href;
 
 (function () {
@@ -150,7 +151,7 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
         o = vec4(h, c.r, 0., 1.); }`),
     render: F(`uniform sampler2D uA, uB, uDisp, uWave; uniform vec2 waveTexel, res;
       uniform float uMix, uTime, shine; uniform vec3 uColor, uAccent, uBg;
-      uniform sampler2D uVid; uniform vec2 uFit; uniform float uVidOn, uGlitch, uDim;
+      uniform sampler2D uVid; uniform vec2 uFit; uniform float uVidOn, uGlitch, uDim, uWord;
       float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
         return mix(mix(hsh(i), hsh(i+vec2(1,0)), f.x), mix(hsh(i+vec2(0,1)), hsh(i+vec2(1,1)), f.x), f.y); }
@@ -178,7 +179,7 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
         c *= mix(.55, 1., smoothstep(0., .5, uv.y));            // in basso più scuro: lì c'è il testo
         return c * uDim;
       }
-      float shape(vec2 uv, float m){ uv = clamp(uv, 0., 1.); return mix(texture(uB, uv).a, texture(uA, uv).a, m); }
+      float shape(vec2 uv, float m){ uv = clamp(uv, 0., 1.); return mix(texture(uB, uv).a, texture(uA, uv).a, m) * uWord; }
       void main(){
         vec2 uv = vUv;
         // pendenza della superficie dell'acqua
@@ -433,7 +434,7 @@ const VIDEO_BASE = new URL("img/video/", document.currentScript ? document.curre
       uA: texA, uB: texB, uDisp: disp.read, uWave: wave.read, waveTexel: wave.read.texel, res: [W, H],
       uMix: m * m * (3 - 2 * m), uTime: now / 1000, shine: SHINE,
       uColor: PRIMARY, uAccent: ACCENT, uBg: BG, texel: [1 / W, 1 / H],
-      uVid: texV, uVidOn: vidReady ? 1 : 0, uDim: VIDEO_DIM,
+      uVid: texV, uVidOn: vidReady ? 1 : 0, uDim: VIDEO_DIM, uWord: SHOW_WORDMARK || !vids.length ? 1 : 0,
       uGlitch: Math.max(0, 1 - (now - glitchStart) / 420),
       uFit: W / H > vidAR ? [1, (vidAR * H) / W] : [(W / H) / vidAR, 1],
     });
