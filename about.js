@@ -232,9 +232,9 @@
       ctx.beginPath(); ctx.arc(vx, vy, gap * 0.6 + pulse * gap * 2.4, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = "#c6ff3d";
       ctx.beginPath(); ctx.arc(vx, vy, gap * 0.55, 0, Math.PI * 2); ctx.fill();
-      ctx.font = '400 11px "Geist Mono", ui-monospace, monospace';
+      ctx.font = '500 12px "Inter Tight", system-ui, sans-serif';
       ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.textBaseline = "middle";
-      ctx.fillText("VERONA", vx + gap * 3.4, vy);
+      ctx.fillText("Verona", vx + gap * 3.4, vy);
     };
     heroSec.addEventListener("pointermove", (e) => {
       const r = mapCanvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;

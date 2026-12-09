@@ -20,7 +20,7 @@
 
 /* etichetta mono tra parentesi, con effetto "decodifica" */
 .mg-label {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none;
   color: var(--muted); margin-bottom: 28px; position: relative; z-index: 2; white-space: pre;
 }
 
@@ -43,7 +43,7 @@
 .mg-meter {
   position: absolute; z-index: 2; bottom: clamp(28px, 6vh, 64px); left: 50%; translate: -50% 0;
   display: flex; align-items: center; gap: 14px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6);
+  font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.6);
 }
 .mg-meter b { font-weight: 400; color: #fff; border: 1px solid rgba(255,255,255,.5); padding: 6px 8px; min-width: 44px; }
 .mg-manifesto.is-flooded .mg-label { color: rgba(255,255,255,.75); }
@@ -69,7 +69,7 @@
 .mg-list li.is-on { color: #fff; letter-spacing: -0.02em; }
 .mg-hint {
   position: absolute; z-index: 2; bottom: 28px; left: 50%; translate: -50% 0;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45);
+  font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.45);
 }
 @media (hover: none) { .mg-hint { display: none; } }
 
@@ -91,9 +91,9 @@
 }
 @keyframes mg-blink { 50% { opacity: 0; } }
 /* etichette mono tra parentesi quadre */
-.ed-intro .ed-label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.ed-intro .ed-label { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; }
 .ed-intro .ed-label::before { content: "[ "; } .ed-intro .ed-label::after { content: " ]"; }
-.ed-tags { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; gap: 10px; }
+.ed-tags { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; gap: 10px; }
 .ed-tags li::before, .ed-tags li::after { content: none; }
 .ed-tags li { border: 1px solid var(--line); padding: 8px 12px; transition: background .35s var(--ease), color .35s, border-color .35s; }
 .ed-tags li:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -156,7 +156,7 @@ html.pt-in body::after { content: ""; position: fixed; inset: 0; z-index: 299; b
   position: fixed; z-index: 45; right: var(--pad); bottom: 22px;
   display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 12px; border-radius: 99px;
   background: rgba(10,10,12,.62); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none;
   opacity: 0; transform: translateY(14px); pointer-events: none;
   transition: opacity .5s var(--ease), transform .7s var(--ease);
 }

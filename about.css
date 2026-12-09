@@ -101,7 +101,7 @@
 .ab-cta h2 { margin: 0 auto; max-width: 13ch; font-size: clamp(44px, 7vw, 116px); }
 .ab-cta__row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
 .ab-btn {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none;
   padding: 16px 20px; background: #c6ff3d; color: #1d1d1f; border: 1px solid transparent;
   transition: background .35s var(--ease), color .35s, border-color .35s;
 }

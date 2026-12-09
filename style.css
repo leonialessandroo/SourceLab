@@ -9,7 +9,7 @@
   --primary: #7b2cff;      /* colore principale (viola) */
   --accent: #c6ff3d;    /* colore accento (verde lime) */
   --font: "Inter Tight", system-ui, sans-serif;     /* ✏️ font principale (testi e titoli) */
-  --mono: "Geist Mono", ui-monospace, monospace;   /* ✏️ font delle scritte piccole */
+  --mono: var(--font);                             /* ✏️ scritte piccole: stesso font dei testi, come premotio */
   --pad: clamp(16px, 3vw, 40px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -31,7 +31,7 @@ body.is-loading { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 ::selection { background: var(--accent); color: #000; }
-.mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.mono { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; }
 
 /* ---------------- Caricamento iniziale ---------------- */
 /* ✏️ fondo nero, scritta chiara, punto lime. All'uscita il punto si allarga fino a riempire lo schermo,
@@ -92,7 +92,7 @@ html.theme-light .logo .o { background: var(--primary); }
 
 .pill {
   display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none;
   padding: 6px 10px; border-radius: 4px; border: 1px solid transparent;
   transition: background 0.25s, color 0.25s;
 }
@@ -125,7 +125,7 @@ html.theme-light .logo .o { background: var(--primary); }
   transform: translateY(40px); opacity: 0;
   transition: transform 0.7s var(--ease), opacity 0.7s, padding-left 0.4s var(--ease);
 }
-.menu__links a::after { content: attr(data-i); font-family: var(--mono); font-size: 12px; letter-spacing: 0; }
+.menu__links a::after { content: attr(data-i); font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; }
 .menu__links a:hover { padding-left: 24px; color: var(--accent); }
 .menu.is-open .menu__links a { transform: none; opacity: 1; transition-delay: 0.3s; }
 .menu.is-open .menu__links a:nth-child(2) { transition-delay: 0.35s; }
@@ -183,7 +183,7 @@ html.theme-light .logo .o { background: var(--primary); }
 
 .tag {
   justify-self: start; display: inline-block;
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none;
   background: var(--primary); color: #fff; padding: 3px 7px; border-radius: 2px;
 }
 .tag--sm { font-size: 10px; }
@@ -270,7 +270,7 @@ em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-w
 .price:hover { border-color: var(--accent); transform: translateY(-6px); }
 .price h3 { font-size: 32px; font-weight: 400; letter-spacing: -0.03em; }
 .price__value { font-size: clamp(40px, 4vw, 60px); font-weight: 200; letter-spacing: -0.04em; line-height: 1; }
-.price__value small { font-size: 14px; font-family: var(--mono); letter-spacing: 0; color: var(--muted); text-transform: uppercase; }
+.price__value small { font-size: 14px; font-family: var(--mono); font-weight: 500; letter-spacing: 0; color: var(--muted); text-transform: none; }
 .price__desc { color: var(--muted); }
 .price ul { list-style: none; display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); margin-bottom: 8px; }
 .price li { padding-left: 22px; position: relative; }
@@ -292,7 +292,7 @@ em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-w
 
 .btn {
   display: inline-flex; justify-content: center; align-items: center;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none;
   padding: 14px 18px; border-radius: 4px; border: 1px solid var(--fg);
   transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
@@ -311,7 +311,7 @@ em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-w
   font-size: clamp(20px, 2vw, 28px); letter-spacing: -0.02em;
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary span { color: var(--accent); font-family: var(--mono); transition: transform 0.3s; }
+.faq summary span { color: var(--accent); font-family: var(--mono); font-weight: 500; transition: transform 0.3s; }
 .faq details[open] summary span { transform: rotate(45deg); }
 .faq summary:hover { color: var(--accent); }
 .faq details p { color: var(--muted); padding-bottom: 24px; max-width: 70ch; }
@@ -324,7 +324,7 @@ em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-w
 .contact__mail:hover { color: var(--accent); border-color: var(--accent); }
 .contact__note { color: var(--muted); }
 .form { display: grid; gap: 20px; }
-.form label { display: grid; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.form label { display: grid; gap: 8px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .form input, .form select, .form textarea {
   font: inherit; font-family: var(--font); font-size: 18px; text-transform: none; letter-spacing: 0;
   color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line);
@@ -337,7 +337,7 @@ em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-w
 .contact .faq { margin-top: 12px; }
 .contact .faq summary { font-size: clamp(17px, 1.4vw, 21px); padding: 18px 0; }
 .choices { border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.choices legend { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.choices legend { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--muted); margin-bottom: 12px; }
 .form .choices label { display: block; font: inherit; text-transform: none; letter-spacing: 0; color: var(--fg); }
 .choices input { position: absolute; opacity: 0; pointer-events: none; }
 .choices span { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 9px 15px; font-size: 15px; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
