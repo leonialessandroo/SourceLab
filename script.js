@@ -60,8 +60,8 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
 
 /* ============================================================
    CARICAMENTO INIZIALE
-   1. Schermo viola: un piccolo logo a pixel cambia forma (S → L → goccia)
-      mentre il nome si svela e il contatore arriva a 100
+   1. Schermo viola: si svela "source lab", poi arriva il punto (la sorgente)
+      e il contatore arriva a 100
    2. Lo schermo viola si scompone in pixel che spariscono a ondate
       dal centro verso i bordi e scoprono il sito
    ============================================================ */
@@ -70,15 +70,6 @@ splitWords(heroTitle, 40);
 
 const loader = document.getElementById("loader");
 const LOADER_MS = 2000; // ✏️ durata della prima fase (ms)
-
-const PIXEL_FRAMES = [
-  // S
-  ".####" + "#...." + ".###." + "....#" + "####.",
-  // L
-  "#...." + "#...." + "#...." + "#...." + "#####",
-  // goccia
-  "..#.." + ".###." + "#####" + "#####" + ".###.",
-];
 
 function finishIntro() {
   document.body.classList.remove("is-loading");
@@ -95,16 +86,6 @@ if (reduceMotion || fromPage) {
 } else {
   document.body.classList.add("is-loading");
   lenis?.stop();
-
-  // logo a pixel
-  const mark = document.getElementById("loader-mark");
-  const cells = Array.from({ length: 25 }, () => mark.appendChild(document.createElement("i")));
-  const showFrame = (pattern) => cells.forEach((c, i) => {
-    c.style.transitionDelay = `${(i % 5) * 25 + Math.floor(i / 5) * 25}ms`;
-    c.classList.toggle("on", pattern[i] === "#");
-  });
-  showFrame(cells.map(() => (Math.random() > 0.55 ? "#" : ".")).join(""));
-  PIXEL_FRAMES.forEach((f, n) => setTimeout(() => showFrame(f), 450 + n * 480));
 
   // contatore 000 → 100
   const num = document.getElementById("loader-num");
