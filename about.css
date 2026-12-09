@@ -89,7 +89,7 @@
 .ab-person__bio { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 34ch; }
 
 /* persona senza foto: monogramma nel riquadro */
-.ab-person__img.is-empty { background: #0d0b09; display: grid; place-items: center; }
+.ab-person__img.is-empty { background: #1d1d1f; display: grid; place-items: center; }
 .ab-person__mono {
   font-weight: 800; font-size: 84px; letter-spacing: -.07em; line-height: 1;
   color: transparent; -webkit-text-stroke: 1.2px var(--primary); transition: color .5s var(--ease);
@@ -102,7 +102,7 @@
 .ab-cta__row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
 .ab-btn {
   font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
-  padding: 16px 20px; background: #c6ff3d; color: #0d0b09; border: 1px solid transparent;
+  padding: 16px 20px; background: #c6ff3d; color: #1d1d1f; border: 1px solid transparent;
   transition: background .35s var(--ease), color .35s, border-color .35s;
 }
 .ab-btn:hover { background: var(--primary); color: #fff; }

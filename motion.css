@@ -99,7 +99,7 @@
 .ed-tags li:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 /* quadrati sopra le immagini */
   font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; white-space: pre;
-  background: #c6ff3d; color: #0d0b09; border-radius: 0; padding: 12px 16px;
+  background: #c6ff3d; color: #1d1d1f; border-radius: 0; padding: 12px 16px;
 }
 /* il bottone segue il mouse */
 

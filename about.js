@@ -13,7 +13,7 @@
   const HOVER = matchMedia("(hover: hover)").matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
-  const PRIMARY = "#7b2cff", LIME = "#c6ff3d", DARK = "#0d0b09"; // ✏️ colori dei quadrati
+  const PRIMARY = "#7b2cff", LIME = "#c6ff3d", DARK = "#1d1d1f"; // ✏️ colori dei quadrati
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 

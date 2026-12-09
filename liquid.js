@@ -93,7 +93,7 @@ const SHINE = 1.0;           // intensità dei riflessi di luce
     addEventListener("resize", draw);
     return;
   }
-  const BG = hexToRgb(css.getPropertyValue("--bg") || "#050507");
+  const BG = hexToRgb(css.getPropertyValue("--bg") || "#1d1d1f");
 
   /* ---------- Shader ---------- */
   const VERT = `#version 300 es
