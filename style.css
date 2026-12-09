@@ -78,7 +78,11 @@ html.lenis, html.lenis body { height: auto; }
 .header.is-scrolled { background: rgba(5, 5, 7, 0.6); backdrop-filter: blur(12px); }
 .header > .pill { justify-self: start; }
 .header__right { justify-self: end; display: flex; gap: 8px; }
-.logo { font-weight: 900; font-size: 21px; letter-spacing: -0.07em; text-transform: uppercase; }
+.logo { font-size: 22px; }
+/* nell'header il punto è lime sul fondo scuro e viola quando la pagina diventa chiara */
+.logo .o { background: var(--accent, #c6ff3d); transition: background-color .7s, transform .6s var(--ease); }
+html.theme-light .logo .o { background: var(--primary); }
+.logo:hover .o { transform: scale(.72); }
 
 .pill {
   display: inline-flex; align-items: center; gap: 8px;
@@ -404,7 +408,7 @@ em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-w
   .steps { grid-template-columns: 1fr; }
   .step { min-height: 0; }
   .step h3 { padding-top: 20px; }
-  .logo { font-size: 17px; }
+  .logo { font-size: 19px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
