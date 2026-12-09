@@ -50,7 +50,7 @@ const SHINE = 1.0;           // intensità dei riflessi di luce
     ctx.fillStyle = "#fff";
     ctx.textBaseline = "alphabetic";
     if ("letterSpacing" in ctx) ctx.letterSpacing = "-0.02em";
-    const font = (s) => `${WORDMARK_WEIGHT} ${s}px "Geist", system-ui, sans-serif`;
+    const font = (s) => `${WORDMARK_WEIGHT} ${s}px "Inter Tight", system-ui, sans-serif`;
 
     // calcola la dimensione di ogni riga per riempire la larghezza
     const rows = layout.map((r) => {
@@ -356,7 +356,7 @@ const SHINE = 1.0;           // intensità dei riflessi di luce
     });
   }
 
-  document.fonts.load(`${WORDMARK_WEIGHT} 100px "Geist"`).then(() => document.fonts.ready).then(() => {
+  document.fonts.load(`${WORDMARK_WEIGHT} 100px "Inter Tight"`).then(() => document.fonts.ready).then(() => {
     resize();
     let rt;
     addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
