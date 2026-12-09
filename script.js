@@ -60,10 +60,10 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
 
 /* ============================================================
    CARICAMENTO INIZIALE
-   1. Schermo viola: si svela "source lab", poi arriva il punto (la sorgente)
+   1. Schermo nero: si svela "source lab", poi arriva il punto lime (la sorgente)
       e il contatore arriva a 100
-   2. Lo schermo viola si scompone in pixel che spariscono a ondate
-      dal centro verso i bordi e scoprono il sito
+   2. Il punto si allarga fino a riempire lo schermo, poi tutto si richiude
+      nel punto e scopre il sito
    ============================================================ */
 const heroTitle = document.getElementById("hero-title");
 splitWords(heroTitle, 40);
@@ -96,60 +96,25 @@ if (reduceMotion || fromPage) {
     if (p >= 1) clearInterval(counter);
   }, 30);
 
-  // canvas: lo schermo viola è fatto di "pixel" quadrati, come il logo.
-  // All'uscita i pixel si rimpiccioliscono e ruotano, a ondate dal centro verso i bordi.
-  const lc = document.getElementById("loader-canvas");
-  const lctx = lc.getContext("2d");
-  const PRIMARY = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
-  const ACCENT = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-  let LW = 0, LH = 0, tiles = [];
-  const sizeLoader = () => {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    LW = innerWidth; LH = innerHeight;
-    lc.width = LW * d; lc.height = LH * d;
-    lctx.setTransform(d, 0, 0, d, 0, 0);
-    const size = Math.max(LW, LH) / 16; // ✏️ dimensione dei pixel
-    const cols = Math.ceil(LW / size) + 1, rows = Math.ceil(LH / size) + 1;
-    const maxD = Math.hypot(cols / 2, rows / 2);
-    tiles = [];
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const d = Math.hypot(x + 0.5 - cols / 2, y + 0.5 - rows / 2) / maxD;
-      tiles.push({ x: x * size, y: y * size, s: size, delay: d * 0.55 + Math.random() * 0.12 });
-    }
+  // uscita dal punto: --dx/--dy = centro del punto, --k = quanto deve crescere per coprire lo schermo
+  const dot = document.getElementById("loader-dot");
+  const place = () => {
+    const r = dot.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    loader.style.setProperty("--dx", `${x}px`);
+    loader.style.setProperty("--dy", `${y}px`);
+    loader.style.setProperty("--k", Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / 5) + 2);
   };
-  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
-  const paint = (t) => { // t in secondi dall'inizio dell'uscita (-1 = schermo pieno)
-    lctx.clearRect(0, 0, LW, LH);
-    if (t < 0) { lctx.fillStyle = PRIMARY; lctx.fillRect(0, 0, LW, LH); return; }
-    tiles.forEach((tl) => {
-      const p = Math.min(1, Math.max(0, (t - tl.delay) / 0.55));
-      if (p >= 1) return;
-      const k = 1 - ease(p);
-      const s = tl.s * k + 0.6; // +0.6 evita righe sottili tra i pixel
-      lctx.save();
-      lctx.translate(tl.x + tl.s / 2, tl.y + tl.s / 2);
-      lctx.rotate(ease(p) * 0.8);
-      // per un attimo, mentre spariscono, i pixel lampeggiano col colore accento
-      lctx.fillStyle = p > 0.15 && p < 0.35 && tl.delay % 0.1 < 0.012 ? ACCENT : PRIMARY;
-      lctx.fillRect(-s / 2, -s / 2, s, s);
-      lctx.restore();
-    });
-  };
-  sizeLoader();
-  paint(-1);
-  addEventListener("resize", () => { if (loader.isConnected) { sizeLoader(); paint(-1); } });
-
+  place();
+  addEventListener("resize", () => { if (loader.isConnected) place(); });
   const openHole = () => {
-    loader.classList.add("is-leaving");
-    const start = performance.now();
-    setTimeout(finishIntro, 200);
-    const frame = (now) => {
-      const t = (now - start) / 1000;
-      paint(t);
-      if (t < 1.3) requestAnimationFrame(frame);
-      else loader.remove();
-    };
-    requestAnimationFrame(frame);
+    place();
+    loader.classList.add("is-flood");          // il punto riempie lo schermo
+    setTimeout(() => {
+      loader.classList.add("is-out");          // ...e tutto torna nel punto
+      setTimeout(finishIntro, 150);
+    }, 850);
+    setTimeout(() => loader.remove(), 2000);
   };
   setTimeout(openHole, LOADER_MS + 150);
   // sicurezza: se qualcosa va storto il sito si mostra comunque
